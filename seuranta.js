@@ -203,6 +203,9 @@
       '.ps-evaste-nappi:focus-visible{outline:3px solid #f4b400;outline-offset:2px;}' +
       '.ps-evaste-asetukset{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer;}' +
       '@media (max-width:374px){.ps-evaste-teksti{font-size:.8125rem;}.ps-evaste-nappi{font-size:.875rem;}.ps-kytkin{font-size:.8125rem;}}' +
+      // 30.11.2026: puhelimessa tiiviimpi palkki (ei kuvaketta, otsikko ja teksti samalla rivillä), teksti ennallaan.
+      '@media (max-width:767px) and (min-height:501px){.ps-evaste-sisus{padding:.7rem 14px calc(.7rem + env(safe-area-inset-bottom,0px));gap:.45rem;}.ps-keksi{display:none;}.ps-evaste-otsikko{display:inline;font-size:.8125rem;margin:0 .3rem 0 0;}.ps-evaste-teksti{display:inline;font-size:.78rem;line-height:1.35;}.ps-evaste-nappi{min-height:2.4rem;}.ps-evaste-alku>div{line-height:1.3;font-size:.78rem;}.ps-evaste-valinnat{flex-wrap:nowrap;justify-content:space-between;gap:.25rem .35rem;}.ps-evaste-valinnat .ps-kytkin{border:0;padding:.3rem 0;gap:.3rem;font-size:.75rem;letter-spacing:-.01em;}.ps-rata{width:1.625rem;height:1rem;}.ps-rata::after{top:.125rem;left:.125rem;width:.75rem;height:.75rem;}.ps-kytkin input:checked+.ps-rata::after{transform:translateX(.625rem);}}' +
+      '@media (max-width:359px){.ps-evaste-valinnat{flex-wrap:wrap;}}' +
       '@media (min-width:768px) and (min-height:501px){' +
         '.ps-evaste-sisus{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1.5rem 2rem;padding:2.25rem 32px;}' +
         '.ps-evaste-vasen{display:contents;}' +
