@@ -194,20 +194,20 @@
         <!-- Avausnappi heti kysymysten jälkeen (Akseli 24.11.): avaa lomakkeen. Kysymysten ulkopuolella, ettei klikkaus laukaise calculator_start-tapahtumaa. -->
         <button type="button" class="btn blokki avaus-nappi" id="avaus-nappi">Näytä arvio yhteydenotoista</button>
 
-        <!-- Lomake avautuu heti napin alle (26.11.). Pakollista: sähköposti tai puhelin + suostumus. -->
+        <!-- Lomake avautuu heti napin alle (26.11.). Pakollista: puhelin + suostumus (2.12.), sähköposti vapaaehtoinen. -->
         <div class="lomake-osa" id="lomake-osa" hidden>
           <h3 id="lomake-otsikko" tabindex="-1">Näe koko laskelma</h3>
-          <p>Arviot kaikilla budjeteilla, hinta per yhteydenotto ja kannattavuus avautuvat heti. Katsomme myös tilanteesi ja otamme yhteyttä. Sähköposti tai puhelin riittää.</p>
+          <p>Arviot kaikilla budjeteilla, hinta per yhteydenotto ja kannattavuus avautuvat heti. Katsomme myös tilanteesi ja soitamme sinulle.</p>
 
           <div class="kys">
-            <label class="q" for="f-email">Sähköposti</label>
-            <input type="email" id="f-email" name="email" autocomplete="email">
-            <p class="err" id="e-email" hidden>Kirjoita sähköposti tai puhelinnumero.</p>
+            <label class="q" for="f-phone">Puhelin</label>
+            <input type="tel" id="f-phone" name="phone" inputmode="tel" autocomplete="tel" required>
+            <p class="err" id="e-phone" hidden>Kirjoita puhelinnumero.</p>
           </div>
           <div class="kys">
-            <label class="q" for="f-phone">Puhelin</label>
-            <input type="tel" id="f-phone" name="phone" inputmode="tel" autocomplete="tel">
-            <p class="err" id="e-phone" hidden>Tarkista puhelinnumero.</p>
+            <label class="q" for="f-email">Sähköposti <span class="vapaa">(vapaaehtoinen)</span></label>
+            <input type="email" id="f-email" name="email" autocomplete="email">
+            <p class="err" id="e-email" hidden>Tarkista sähköpostiosoite.</p>
           </div>
           <div class="kys">
             <label class="q" for="f-yritys">Yrityksen nimi <span class="vapaa">(vapaaehtoinen)</span></label>

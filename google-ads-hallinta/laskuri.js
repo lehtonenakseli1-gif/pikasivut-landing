@@ -329,22 +329,23 @@ var ASETUKSET = {
       ok: function () { return valittuHinta() !== null; }, viesti: 'Valitse hinta.' }
   ];
   var yhteystiedot = [
-    // sähköposti tai puhelin riittää (26.11.): tyhjä sähköposti kelpaa, jos puhelin on annettu
+    // puhelin aina pakollinen, sähköposti vapaaehtoinen (Akseli 2.12.)
     { id: 'email', kentta: function () { return el.email; }, err: 'e-email',
       ok: function () {
         var v = el.email.value.trim();
-        if (v === '') return el.phone.value.trim() !== '';
+        if (v === '') return true;
         return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
       },
-      viesti: function () { return el.email.value.trim() === '' ? 'Kirjoita sähköposti tai puhelinnumero.' : 'Tarkista sähköpostiosoite.'; } },
+      viesti: 'Tarkista sähköpostiosoite.' },
     { id: 'phone', kentta: function () { return el.phone; }, err: 'e-phone',
       ok: function () {
         var v = el.phone.value.trim();
-        if (v === '') return true;
+        if (v === '') return false;
         if (!/^[+()\-\s\d]+$/.test(v)) return false;
         var d = v.replace(/\D/g, '').length;
         return d >= 7 && d <= 15;
-      } },
+      },
+      viesti: function () { return el.phone.value.trim() === '' ? 'Kirjoita puhelinnumero.' : 'Tarkista puhelinnumero.'; } },
     { id: 'consent', kentta: function () { return el.consent; }, err: 'e-consent',
       ok: function () { return el.consent.checked; } }
   ];
