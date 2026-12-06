@@ -1,6 +1,6 @@
-/* Ongelma- ja ratkaisukorttien väriviiva piirtyy, kun kortti tulee näkyviin (kerran). Ei animaatiota, jos kävijä on pyytänyt vähemmän liikettä. */
+/* Korttien väriviiva piirtyy, kun kortti tulee näkyviin (kerran). Ei animaatiota, jos kävijä on pyytänyt vähemmän liikettä. */
 (function () {
-  var kortit = document.querySelectorAll('.kevyt .problem .problem-card');
+  var kortit = document.querySelectorAll('.kevyt .problem .problem-card, .service-card, .contact-card, .opas-etusivu .opas-kortit li:not(.nosto) a');
   if (!kortit.length || !('IntersectionObserver' in window)) return;
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   document.documentElement.classList.add('kortti-anim');
