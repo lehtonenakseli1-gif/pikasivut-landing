@@ -151,3 +151,15 @@ footer .footer-row p,footer .footer-legal{color:var(--yo-teksti);}
 .fcol:nth-child(4n+2) p{color:var(--tumma-pun);}
 .fcol:nth-child(4n+3) p{color:var(--tumma-kel);}
 .fcol:nth-child(4n+4) p{color:var(--tumma-vih);}
+
+/* ===== Ongelma- ja ratkaisukortit (Akseli 6.12.): väriviiva piirtyy näkyviin tullessa, hoverissa nousu + varjo ===== */
+.kevyt .problem .problem-card{border-top-color:transparent;transition:transform .25s ease,box-shadow .25s ease;}
+.kevyt .problem .problem-card::before{display:block;content:"";position:absolute;left:0;right:0;top:-4px;width:auto;height:4px;background:var(--acc);transform-origin:left;}
+.kortti-anim .kevyt .problem .problem-card::before{transform:scaleX(0);transition:transform .7s cubic-bezier(.2,.7,.2,1);}
+.kortti-anim .kevyt .problem .problem-card:nth-child(2)::before{transition-delay:.1s;}
+.kortti-anim .kevyt .problem .problem-card:nth-child(3)::before{transition-delay:.2s;}
+.kortti-anim .kevyt .problem .problem-card:nth-child(4)::before{transition-delay:.3s;}
+.kortti-anim .kevyt .problem .problem-card.is-in::before{transform:scaleX(1);}
+@media (hover:hover){
+  .kevyt .problem .problem-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.35);}
+}
