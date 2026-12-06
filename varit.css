@@ -214,3 +214,11 @@ main > section:has(> .wrap > .final-cta) .final-cta .btn-primary{color:var(--g-b
 .search button{border-radius:999px;}
 .ad-preview{border-radius:14px;}
 .cc-icon{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:#fff;}
+/* Pyöreät, kierros 2: toimintakehotukset ja tarjouspaneelit 16–20 px, Googlen näköiset kuvitukset 12 px + pillerimerkit, lomakekentät 8 px, valokuvat 16 px */
+.opas .article .opas-cta{border-radius:16px;}
+.kevyt .hinta-iso{border-radius:16px;}
+.arvio-form{border-radius:16px;}
+.arvio-form input[type=text],.arvio-form input[type=email],.arvio-form input[type=tel],.arvio-form select{border-radius:8px;}
+.orderbook{border-radius:12px;}
+.ob-row .win,.ob-row .blocked{border-radius:999px;}
+.yt-kuva{border-radius:16px;}
