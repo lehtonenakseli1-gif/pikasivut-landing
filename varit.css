@@ -15,7 +15,8 @@
 /* ===== Neliväriraita: yläpalkin alareuna, alatunnisteen yläreuna, loppu-CTA ===== */
 header{border-bottom:3px solid transparent;border-image:var(--nelivari) 1;}
 footer{border-top:4px solid transparent;border-image:var(--nelivari) 1;}
-.final-cta,.kevyt .final-cta{border-top:6px solid transparent;border-image:var(--nelivari) 1;}
+.final-cta,.kevyt .final-cta{position:relative;overflow:hidden;border-radius:20px;border:0;}
+.final-cta::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--nelivari);}
 
 /* Valikon alleviivaus vaihtaa väriä linkeittäin */
 .nav-links > li:nth-child(4n+2) a::after{background:var(--g-red);}
