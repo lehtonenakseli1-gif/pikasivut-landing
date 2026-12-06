@@ -27,13 +27,6 @@ footer{border-top:4px solid transparent;border-image:var(--nelivari) 1;}
 .kevyt .section-head h2::after,.kevyt .tietoa h2::after{background:var(--nelivari-viiva);}
 .osio-label::before{background:var(--nelivari);}
 
-/* ===== Etusivun hero: pehmeät värihehkut taustalla ===== */
-.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
-  background:
-    radial-gradient(40% 60% at 4% 16%,rgba(26,63,209,.22),transparent 70%),
-    radial-gradient(34% 55% at 96% 10%,rgba(217,48,37,.17),transparent 70%),
-    radial-gradient(38% 60% at 92% 94%,rgba(24,128,56,.18),transparent 70%),
-    radial-gradient(36% 55% at 8% 98%,rgba(249,171,0,.28),transparent 70%);}
 
 /* ===== Korttien värikierto: 1 sininen, 2 punainen, 3 keltainen, 4 vihreä ===== */
 :is(.problem-card,.why-item,.service-card,.contact-card,.opas-kortit li,.related li,.cs-stats > div){
@@ -112,3 +105,17 @@ footer{border-top:4px solid transparent;border-image:var(--nelivari) 1;}
 .problem{background:#fff;}
 .opas-etusivu .opas-kortit li:not(.nosto) a{background:var(--acc-t);border-color:transparent;border-top-color:var(--acc);}
 .opas-etusivu .opas-kortit li:not(.nosto) a:hover,.opas-etusivu .opas-kortit li:not(.nosto) a:focus-visible{background:#fff;border-color:var(--acc);}
+
+/* ===== Osiorytmi (6.12. ilta): tausta ei ole pelkkää valkoista. Tasaiset sävyt, ei hehkuja eikä liukuja ===== */
+:root{--o-blue:#edf2ff;--o-green:#eef7f1;--o-sand:#f8f4ea;}
+.hero{background:var(--o-blue);}
+.kevyt #aloita{background:var(--o-green);}
+.kevyt .why{background:var(--o-sand);}
+.kevyt #aloita .service-card,.kevyt .why .why-item{background:#fff;}
+.pricing-band{background:var(--o-sand);}
+
+/* Alasivujen yläosa (murupolku + otsikko) täysleveänä sinertävänä kaistana; sisältö pysyy valkoisella */
+main{position:relative;isolation:isolate;}
+.page-hero{position:relative;padding-bottom:2.25rem;margin-bottom:1.75rem;}
+.page-hero::before{content:"";position:absolute;z-index:-1;left:50%;width:100vw;transform:translateX(-50%);top:-7rem;bottom:0;background:var(--o-blue);border-bottom:1px solid #d9e1f7;}
+footer{background:#eef0f6;}
