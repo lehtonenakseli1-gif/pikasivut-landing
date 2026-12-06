@@ -119,3 +119,35 @@ main{position:relative;isolation:isolate;}
 .page-hero{position:relative;padding-bottom:2.25rem;margin-bottom:1.75rem;}
 .page-hero::before{content:"";position:absolute;z-index:-1;left:50%;width:100vw;transform:translateX(-50%);top:-7rem;bottom:0;background:var(--o-blue);border-bottom:1px solid #d9e1f7;}
 footer{background:#eef0f6;}
+
+/* ===== Paletti A "Yönsininen" (Akselin valinta 6.12.) ===== */
+:root{--o-blue:#dfe7fd;--o-green:#e1f0e6;--yo:#101a3a;--yo-teksti:#c9d1ea;
+  --tumma-sin:#8fa3e8;--tumma-pun:#f28b82;--tumma-kel:#fdd663;--tumma-vih:#81c995;}
+.page-hero::before{border-bottom-color:#cfdaf8;}
+
+/* Etusivu: ongelmat ja ratkaisut yhdessä tummassa osiossa, kortit valkoisina */
+.kevyt .problem{background:var(--yo);color:#fff;}
+.kevyt .problem h2,.kevyt .problem .tekija-etu h3{color:#fff;}
+.kevyt .problem .section-sub,.kevyt .problem .tekija-etu p{color:var(--yo-teksti);}
+.kevyt .problem .osio-label{color:var(--tumma-sin);}
+.kevyt .problem .tekija-etu a{color:#fff;}
+.kevyt .problem-grid--4{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;}
+.kevyt .problem .problem-card{background:#fff;color:var(--ink);}
+.kevyt .problem .problem-card h3{color:var(--ink);}
+.kevyt .problem .fix{margin-top:1rem;padding-top:.85rem;border-top:1px dashed #cfd3de;}
+.kevyt .problem .fix h4{font-size:.8125rem;letter-spacing:.08em;text-transform:uppercase;color:var(--acc-d);margin:0 0 .35rem;}
+.kevyt .problem .fix p{color:var(--ink);}
+.kevyt .problem .tekija-etu img{border-color:rgba(255,255,255,.25);}
+@media (max-width:760px){.kevyt .problem-grid--4{grid-template-columns:1fr;}}
+
+/* Alatunniste yönsinisenä kaikilla suomenkielisillä sivuilla */
+footer{background:var(--yo);color:var(--yo-teksti);}
+footer .fcol a,footer .footer-row a{color:#eef1fa;}
+footer .fcol a:hover{color:#fff;}
+footer .fcol a[aria-current="page"]{color:#fff;}
+footer .footer-row{border-top-color:rgba(255,255,255,.14);}
+footer .footer-row p,footer .footer-legal{color:var(--yo-teksti);}
+.fcol:nth-child(4n+1) p{color:var(--tumma-sin);}
+.fcol:nth-child(4n+2) p{color:var(--tumma-pun);}
+.fcol:nth-child(4n+3) p{color:var(--tumma-kel);}
+.fcol:nth-child(4n+4) p{color:var(--tumma-vih);}
