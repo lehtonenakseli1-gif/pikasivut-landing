@@ -1,0 +1,114 @@
+/* Pikasivut: värit (6.12.2026). Ladataan suomenkielisillä sivuilla viimeisenä (site.css, kevyt.css ja opas.css ensin).
+   Sivusto oli lähes kokonaan sininen. Tuodaan Googlen neljä väriä (sininen, punainen, keltainen, vihreä)
+   kortteihin, otsikkoviivoihin, ylä- ja alapalkkiin ja tietolaatikoihin. us/-sivut eivät lataa tätä.
+   Keltaisella pohjalla teksti on aina tummaa; punaista ja vihreää käytetään tekstinä vain tummina sävyinä (kontrasti ≥ 4,5:1). */
+
+:root{
+  --g-blue:#1a3fd1;   --g-blue-d:#0f2a96;  --t-blue:#e9eefd;
+  --g-red:#d93025;    --g-red-d:#b3261e;   --t-red:#fdeceb;
+  --g-yellow:#f9ab00; --g-yellow-d:#8a5a00; --t-yellow:#fff5d6;
+  --g-green:#188038;  --g-green-d:#137333;  --t-green:#e5f4ea;
+  --nelivari:linear-gradient(90deg,var(--g-blue) 0 25%,var(--g-red) 25% 50%,var(--g-yellow) 50% 75%,var(--g-green) 75% 100%);
+  --nelivari-viiva:linear-gradient(90deg,var(--g-blue) 0 3rem,var(--g-red) 3rem 4.5rem,var(--g-yellow) 4.5rem 6rem,var(--g-green) 6rem 7.5rem);
+}
+
+/* ===== Neliväriraita: yläpalkin alareuna, alatunnisteen yläreuna, loppu-CTA ===== */
+header{border-bottom:3px solid transparent;border-image:var(--nelivari) 1;}
+footer{border-top:4px solid transparent;border-image:var(--nelivari) 1;}
+.final-cta,.kevyt .final-cta{border-top:6px solid transparent;border-image:var(--nelivari) 1;}
+
+/* Valikon alleviivaus vaihtaa väriä linkeittäin */
+.nav-links > li:nth-child(4n+2) a::after{background:var(--g-red);}
+.nav-links > li:nth-child(4n+3) a::after{background:var(--g-yellow);}
+.nav-links > li:nth-child(4n+4) a::after{background:var(--g-green);}
+
+/* ===== Otsikoiden alleviivaus ja osiolabelin viiva neljällä värillä ===== */
+.page-hero h1::after,.yt-teksti h1::after,main h2::after,
+.kevyt .section-head h2::after,.kevyt .tietoa h2::after{background:var(--nelivari-viiva);}
+.osio-label::before{background:var(--nelivari);}
+
+/* ===== Etusivun hero: pehmeät värihehkut taustalla ===== */
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(40% 60% at 4% 16%,rgba(26,63,209,.22),transparent 70%),
+    radial-gradient(34% 55% at 96% 10%,rgba(217,48,37,.17),transparent 70%),
+    radial-gradient(38% 60% at 92% 94%,rgba(24,128,56,.18),transparent 70%),
+    radial-gradient(36% 55% at 8% 98%,rgba(249,171,0,.28),transparent 70%);}
+
+/* ===== Korttien värikierto: 1 sininen, 2 punainen, 3 keltainen, 4 vihreä ===== */
+:is(.problem-card,.why-item,.service-card,.contact-card,.opas-kortit li,.related li,.cs-stats > div){
+  --acc:var(--g-blue);--acc-d:var(--g-blue-d);--acc-t:var(--t-blue);--acc-ink:#fff;}
+:is(.problem-card,.why-item,.service-card,.contact-card,.opas-kortit li,.related li,.cs-stats > div):nth-child(4n+2){
+  --acc:var(--g-red);--acc-d:var(--g-red-d);--acc-t:var(--t-red);--acc-ink:#fff;}
+:is(.problem-card,.why-item,.service-card,.contact-card,.opas-kortit li,.related li,.cs-stats > div):nth-child(4n+3){
+  --acc:var(--g-yellow);--acc-d:var(--g-yellow-d);--acc-t:var(--t-yellow);--acc-ink:var(--ink);}
+:is(.problem-card,.why-item,.service-card,.contact-card,.opas-kortit li,.related li,.cs-stats > div):nth-child(4n+4){
+  --acc:var(--g-green);--acc-d:var(--g-green-d);--acc-t:var(--t-green);--acc-ink:#fff;}
+
+/* Yläreuna ja numeromerkki */
+.problem-card,.why-item,.service-card,.contact-card{border-top-color:var(--acc);}
+.service-card:hover,.contact-card:hover{border-color:var(--acc);}
+.problem-card::after,.why-item::after,.service-card::after{background:var(--acc);color:var(--acc-ink);}
+.why-item h3 svg,.problem .fix h4 svg{color:var(--acc-d);}
+.cc-icon svg{color:var(--acc-d);}
+
+/* Etusivu ja hintasivu (kevyt.css): ohut viiva + lyhyt värillinen palkki */
+.kevyt .problem-card::before,.kevyt .why-item::before{background:var(--acc);height:4px;top:-2px;}
+.kevyt .problem-card::after,.kevyt .why-item::after,.kevyt .service-card::after{background:var(--acc);color:var(--acc-ink);}
+.kevyt .service-card{border-top-color:var(--acc);}
+.kevyt .service-card:hover{border-color:var(--acc);}
+.kevyt .tekija-etu{border-top:3px solid transparent;border-image:var(--nelivari) 1;}
+
+/* Ongelmaosion tausta: vaalea sinertävä harmaan sijaan */
+.problem{background:linear-gradient(180deg,#f3f6ff,#fbf8ef);}
+
+/* ===== Opas-etusivun kortit ===== */
+.opas-etusivu .opas-kortit a{border-top:4px solid var(--acc);}
+.opas-etusivu .opas-kortit a:hover,.opas-etusivu .opas-kortit a:focus-visible{border-color:var(--acc);background:var(--acc-t);}
+.opas-etusivu .opas-kortit .lue{color:var(--acc-d);}
+.opas-etusivu .opas-kortit .nosto a{border-top-color:var(--g-yellow);}
+.opas-etusivu .opas-kortit .nosto .lue{color:#fff;}
+.opas-etusivu .opas-tekija{border-top:3px solid transparent;border-image:var(--nelivari) 1;}
+
+/* ===== "Lue myös" -linkit ===== */
+.related a{border-left:4px solid var(--acc);}
+.related a::after{color:var(--acc-d);}
+.related a:hover{background:var(--acc-t);}
+
+/* ===== Tietolaatikot: tiivistelmä keltainen, esimerkki ja lyhyt vastaus vihreä ===== */
+.opas .tiivistelma{background:var(--t-yellow);border-color:#f1dc9a;border-left-color:var(--g-yellow);}
+.opas .esimerkki{background:var(--t-green);border-color:#bfe0c9;border-left-color:var(--g-green);}
+.callout{background:var(--t-green);border-color:#bfe0c9;border-left-color:var(--g-green);}
+.kevyt .callout{background:var(--t-green);}
+
+/* ===== UKK: neliväriraita yläreunaan, avattu kysymys sävytetään ===== */
+.faq-list{border-top:4px solid transparent;background:var(--nelivari) 0 0/100% 4px no-repeat border-box,var(--card) padding-box;}
+.faq-list details:nth-child(4n+1){--acc:var(--g-blue);--acc-t:var(--t-blue);}
+.faq-list details:nth-child(4n+2){--acc:var(--g-red);--acc-t:var(--t-red);}
+.faq-list details:nth-child(4n+3){--acc:var(--g-yellow);--acc-t:var(--t-yellow);}
+.faq-list details:nth-child(4n+4){--acc:var(--g-green);--acc-t:var(--t-green);}
+.faq-list details[open] summary{background:var(--acc-t);box-shadow:inset 4px 0 0 var(--acc);}
+.faq-list summary::after{border-color:var(--acc);}
+
+/* ===== Taulukon otsikkorivi ja artikkelin luettelomerkit ===== */
+.article th{background:var(--t-blue);}
+.article ol > li:nth-child(4n+2)::marker,.article ul:not(.cs-tickets) > li:nth-child(4n+2)::marker{color:var(--g-red);}
+.article ol > li:nth-child(4n+3)::marker,.article ul:not(.cs-tickets) > li:nth-child(4n+3)::marker{color:var(--g-yellow-d);}
+.article ol > li:nth-child(4n+4)::marker,.article ul:not(.cs-tickets) > li:nth-child(4n+4)::marker{color:var(--g-green);}
+
+/* ===== Alatunniste: sarakkeiden otsikot väreittäin ===== */
+.fcol:nth-child(4n+1) p{color:var(--g-blue);}
+.fcol:nth-child(4n+2) p{color:var(--g-red-d);}
+.fcol:nth-child(4n+3) p{color:var(--g-yellow-d);}
+.fcol:nth-child(4n+4) p{color:var(--g-green-d);}
+
+/* ===== Vahvempi väri (6.12. ilta): korteille vaalea oman värin pohja ===== */
+.kevyt .problem-card,.kevyt .why-item{background:var(--acc-t);border-top:4px solid var(--acc);padding:1.25rem 3.25rem 1.3rem 1.3rem;}
+.kevyt .problem-card::before,.kevyt .why-item::before{display:none;}
+.kevyt .problem-card::after,.kevyt .why-item::after{top:1.1rem;right:1.1rem;}
+.problem-card,.why-item,.service-card,.contact-card{background:var(--acc-t);border-color:transparent;border-top-color:var(--acc);}
+.service-card:hover{background:#fff;}
+.kevyt .problem{background:#fff;}
+.problem{background:#fff;}
+.opas-etusivu .opas-kortit li:not(.nosto) a{background:var(--acc-t);border-color:transparent;border-top-color:var(--acc);}
+.opas-etusivu .opas-kortit li:not(.nosto) a:hover,.opas-etusivu .opas-kortit li:not(.nosto) a:focus-visible{background:#fff;border-color:var(--acc);}
