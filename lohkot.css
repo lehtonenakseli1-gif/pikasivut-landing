@@ -130,3 +130,13 @@
 .service-grid .service-card:nth-child(3),.kevyt #aloita .service-card:nth-child(3){
   --lb:var(--yo);--lt:#fff;--lm:var(--yo-teksti);--lnum:var(--tumma-kel);--lline:rgba(255,255,255,.22);--lacc:var(--tumma-kel);}
 @media (hover:hover){.kevyt #aloita .service-card:nth-child(3):hover{background:#1a2550;}}
+
+/* Etusivu: ongelmalohkot alkavat heti heron alta ilman tummaa otsikkokaistaa (Akseli 10.12.) */
+.kevyt .problem{padding-top:0;}
+.kevyt .problem-grid--4{margin-top:0;}
+
+/* Etusivun ongelmalohkot: kaikki neljä Googlen väriä, ei mustaa eikä valkoista (Akseli 10.12.). Sininen | keltainen / vihreä | punainen */
+.kevyt .problem .problem-card:nth-child(4n+3){
+  --lb:var(--g-green);--lt:#fff;--lm:rgba(255,255,255,.88);--lnum:rgba(255,255,255,.6);--lline:rgba(255,255,255,.35);--lacc:#fff;}
+.kevyt .problem .problem-card:nth-child(4n+4){
+  --lb:var(--g-red);--lt:#fff;--lm:rgba(255,255,255,.88);--lnum:rgba(255,255,255,.6);--lline:rgba(255,255,255,.35);--lacc:#fff;}
