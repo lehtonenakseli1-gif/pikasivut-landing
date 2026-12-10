@@ -1,0 +1,182 @@
+(function () {
+  'use strict';
+  var K = window.KORJAAMO, D = ['sunnuntaina', 'maanantaina', 'tiistaina', 'keskiviikkona', 'torstaina', 'perjantaina', 'lauantaina'];
+  function hm(m) { return Math.floor(m / 60) + (m % 60 ? '.' + ('0' + m % 60).slice(-2) : ''); }
+  function now() {
+    var p = {};
+    new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Helsinki', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+    return { d: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday), m: +p.hour * 60 + +p.minute };
+  }
+  /* Soittonapit vain aukioloaikana. Testaus: ?auki=1 / ?auki=0 */
+  function state() {
+    var q = new URLSearchParams(location.search).get('auki'), t = now(), h = K.hours[t.d], open = !!h && t.m >= h[0] && t.m < h[1];
+    if (q === '1') open = true;
+    if (q === '0') open = false;
+    if (open) return { open: true, txt: 'Avoinna' + (h ? ' klo\u00a0' + hm(h[1]) + ' asti' : ' nyt') };
+    for (var i = 0; i < 8; i++) {
+      var d = (t.d + i) % 7, x = K.hours[d];
+      if (x && (i > 0 || t.m < x[0])) return { open: false, txt: 'Avaamme ' + (i === 0 ? 'tänään' : i === 1 ? 'huomenna' : D[d]) + ' klo\u00a0' + hm(x[0]) };
+    }
+    return { open: false, txt: 'Suljettu' };
+  }
+  function refresh() {
+    var s = state();
+    document.querySelectorAll('[data-status]').forEach(function (el) { el.textContent = s.txt; el.toggleAttribute('data-open', s.open); });
+    /* Numerot toimivat aina; aukiolo näkyy vain tekstinä */
+  }
+  document.querySelectorAll('[data-call-info]').forEach(function (a) { a.dataset.tel = a.getAttribute('href'); });
+  refresh(); setInterval(refresh, 60000);
+  /* Vikadiagnostiikka: signaaliviiva piirtyy, kun osio tulee näkyviin */
+  var dg = document.querySelector('.dg');
+  if (dg) { if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { dg.classList.add('in'); io.disconnect(); } }, { threshold: .3 }); io.observe(dg); } else dg.classList.add('in'); }
+  /* Etusivu: header seuraa, tumma tausta vierittäessä */
+  var tw = document.querySelector('.home .top-w');
+  if (tw) { var sc = function () { tw.classList.toggle('solid', window.scrollY > 40); }; window.addEventListener('scroll', sc, { passive: true }); sc(); }
+
+  var b = document.querySelector('details.burger');
+  if (b) {
+    b.addEventListener('toggle', function () {
+      var mob = matchMedia('(max-width:900px)').matches;
+      b.querySelector('.burger-p').style.top = mob ? Math.round(document.querySelector('.head').getBoundingClientRect().bottom) + 'px' : '';
+      document.documentElement.style.overflow = b.open && mob ? 'hidden' : '';
+    });
+    document.addEventListener('click', function (e) { if (b.open && !b.contains(e.target)) b.open = false; });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && b.open) { b.open = false; b.querySelector('summary').focus(); } });
+    b.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { b.open = false; }); });
+  }
+  document.querySelectorAll('.map').forEach(function (m) {
+    var mb = m.querySelector('button'); if (!mb) return;
+    mb.addEventListener('click', function () {
+      var f = document.createElement('iframe'); f.src = m.dataset.mapSrc; f.title = m.dataset.mapTitle; f.loading = 'lazy';
+      m.innerHTML = ''; m.appendChild(f);
+    });
+  });
+
+
+  /* Herokaruselli: aloitusnäyttö + palvelukuvat, vain nuolilla/pyyhkäisyllä, ei automaattista vaihtoa */
+  var hs = document.querySelector('.hs');
+  if (hs && hs.querySelector('[data-next]')) {
+    var I = hs.querySelectorAll('.hs-i'), T = hs.querySelectorAll('.hs-t'), n = I.length, cur = 0,
+        cE = hs.querySelector('[data-cur]'), lE = hs.querySelector('[data-lbl]'), nx = hs.querySelector('[data-next]'), pv = hs.querySelector('[data-prev]'), L = K.labels || [];
+    function pad(x) { return ('0' + (x + 1)).slice(-2); }
+    function warm(i) { var im = I[i] && I[i].querySelector('img'); if (im) im.loading = 'eager'; }
+    function go(i) {
+      i = (i + n) % n; if (i === cur) return;
+      I[cur].classList.remove('on'); T[cur].hidden = true; T[cur].classList.remove('on');
+      I[i].classList.add('on'); T[i].hidden = false; T[i].classList.add('on'); cur = i;
+      cE.textContent = pad(i); lE.textContent = L[i] || '';
+      nx.setAttribute('aria-label', 'Seuraava kuva: ' + (L[(i + 1) % n] || ''));
+      pv.setAttribute('aria-label', 'Edellinen kuva: ' + (L[(i - 1 + n) % n] || ''));
+      warm((i + 1) % n);
+    }
+    nx.addEventListener('click', function () { go(cur + 1); });
+    pv.addEventListener('click', function () { go(cur - 1); });
+    hs.addEventListener('keydown', function (ev) { if (ev.target.closest('a,input,select,textarea')) return; if (ev.key === 'ArrowRight') go(cur + 1); if (ev.key === 'ArrowLeft') go(cur - 1); });
+    var x0 = null, y0 = null;
+    hs.addEventListener('touchstart', function (ev) { x0 = ev.touches[0].clientX; y0 = ev.touches[0].clientY; }, { passive: true });
+    hs.addEventListener('touchend', function (ev) {
+      if (x0 === null) return; var dx = ev.changedTouches[0].clientX - x0, dy = ev.changedTouches[0].clientY - y0; x0 = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(cur + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+    window.addEventListener('load', function () { warm(1); });
+  }
+  /* Palvelukortin "Pyydä tarjous" valitsee palvelun lomakkeeseen */
+  document.querySelectorAll('[data-palvelu]').forEach(function (a) {
+    a.addEventListener('click', function () { var s = document.getElementById('palvelu'); if (s && a.dataset.palvelu) s.value = a.dataset.palvelu; });
+  });
+  // Heron pikalomake → n8n (data-endpoint) vastaa hinta-arviolla. Tyhjä endpoint = demotila: ei lähetetä mitään.
+  // Odotettu vastaus: JSON { hinta: "290–340 €", teksti?: "..." } tai pelkkä teksti.
+  document.querySelectorAll('[data-pk]').forEach(function (f) {
+    var rek = f.elements.rekisteri, km = f.elements.km, pal = f.elements.palvelu, err = f.querySelector('.pk-e'),
+        ok = f.querySelector('.pk-ok'), q = f.querySelector('.pk-q'), v = f.querySelector('.pk-v'), b = f.querySelector('.pk-b');
+    rek.addEventListener('input', function () { rek.value = rek.value.toUpperCase().replace(/[^A-ZÅÄÖ0-9-]/g, ''); });
+    km.addEventListener('input', function () { var d = km.value.replace(/\D/g, '').slice(0, 7); km.value = d.replace(/\B(?=(\d{3})+(?!\d))/g, ' '); });
+    function bad(el, good) { el.setAttribute('aria-invalid', good ? 'false' : 'true'); return !good; }
+    function show(t) { f.classList.add('sent'); ok.hidden = false; v.textContent = t; }
+    f.querySelector('.pk-x').addEventListener('click', function () { f.classList.remove('sent'); ok.hidden = true; b.disabled = false; b.querySelector('span').textContent = 'Katso hinta-arvio'; rek.focus(); });
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var r = rek.value.replace(/-/g, ''), k = km.value.replace(/\D/g, '');
+      var n = [bad(rek, /^[A-ZÅÄÖ]{1,3}[0-9]{1,3}$/.test(r)), bad(km, k.length > 0 && +k < 2000000), bad(pal, !!pal.value)].filter(Boolean).length;
+      if (n) { err.textContent = 'Tarkista punaisella merkityt kentät.'; err.hidden = false; f.querySelector('[aria-invalid="true"]').focus(); return; }
+      err.hidden = true;
+      var data = { rekisteri: rek.value, km: +k, palvelu: pal.value, lahde: 'pikalomake', sivu: location.pathname };
+      q.textContent = rek.value + ' · ' + km.value + ' km · ' + pal.value;
+      if (!f.dataset.endpoint) { console.info('Pikalomake (demo, ei lähetetty):', data); show('Hinta-arvio näkyy tässä.'); return; }
+      b.disabled = true; b.querySelector('span').textContent = 'Haetaan hinta-arviota…';
+      fetch(f.dataset.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+        .then(function (res) { if (!res.ok) throw 0; return res.text(); })
+        .then(function (t) { var j; try { j = JSON.parse(t); } catch (x) { j = null; } show(j ? (j.hinta || j.teksti || j.output || t) : t); })
+        .catch(function () { b.disabled = false; b.querySelector('span').textContent = 'Katso hinta-arvio'; err.textContent = 'Hinta-arviota ei saatu. Soita meille, niin kerromme hinnan.'; err.hidden = false; });
+    });
+  });
+  // Arvostelukaruselli: keskimmäinen kokonaan, kaksi kummallakin puolella
+  document.querySelectorAll('[data-rk]').forEach(function (rk) {
+    var t = rk.querySelector('.rk-t'), cs = [].slice.call(t.children), n = cs.length, cur = 0, c = null;
+    function fit() {
+      var h = 0; cs.forEach(function (e) { e.style.height = 'auto'; h = Math.max(h, e.offsetHeight); });
+      cs.forEach(function (e) { e.style.height = ''; }); t.style.setProperty('--rkh', h + 'px'); draw();
+    }
+    function draw() {
+      var w = cs[cur === 0 ? 1 : 0].offsetWidth, X = [0, .82, 1.38];
+      cs.forEach(function (e, i) {
+        var o = ((i - cur) % n + n) % n; if (o > n / 2) o -= n;
+        var a = Math.abs(o);
+        e.dataset.o = o;
+        e.style.transform = 'translateX(' + (Math.sign(o) * (X[Math.min(a, 2)] + (a > 2 ? .5 : 0)) * w) + 'px) scale(' + (a === 0 ? 1 : a === 1 ? .88 : .76) + ')';
+        e.style.opacity = a === 0 ? 1 : a === 1 ? .55 : a === 2 ? .3 : 0;
+        e.style.zIndex = 10 - a;
+        e.style.pointerEvents = a > 2 ? 'none' : '';
+        e.setAttribute('aria-hidden', a === 0 ? 'false' : 'true');
+      });
+      if (c) c.textContent = (cur + 1) + ' / ' + n;
+    }
+    function go(d) { cur = ((cur + d) % n + n) % n; draw(); restart(); }
+    // Automaattinen vaihto 5 s välein; tauko hiiren tai kohdistuksen ollessa karusellissa ja piilotetulla välilehdellä
+    var timer = null, hold = false, still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function restart() { clearInterval(timer); if (!still && !hold) timer = setInterval(function () { if (!document.hidden) { cur = (cur + 1) % n; draw(); } }, 5000); }
+    rk.addEventListener('mouseenter', function () { hold = true; restart(); });
+    rk.addEventListener('mouseleave', function () { hold = false; restart(); });
+    rk.addEventListener('focusin', function () { hold = true; restart(); });
+    rk.addEventListener('focusout', function () { hold = false; restart(); });
+    restart();
+    rk.querySelector('[data-rk-prev]').addEventListener('click', function () { go(-1); });
+    rk.querySelector('[data-rk-next]').addEventListener('click', function () { go(1); });
+    cs.forEach(function (e) { e.addEventListener('click', function () { var o = +e.dataset.o; if (o) go(o); }); });
+    rk.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') go(-1); if (e.key === 'ArrowRight') go(1); });
+    var x0 = null;
+    t.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    t.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); x0 = null; });
+    window.addEventListener('resize', fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit); fit();
+  });
+  var f = document.getElementById('qf');
+  if (!f) return;
+  var sel = document.getElementById('palvelu'), pre = new URLSearchParams(location.search).get('palvelu');
+  if (pre && sel.querySelector('option[value="' + pre.replace(/[^a-z-]/g, '') + '"]')) sel.value = pre;
+  var reg = document.getElementById('reg');
+  reg.addEventListener('input', function () { var p = reg.selectionStart; reg.value = reg.value.toUpperCase(); reg.setSelectionRange(p, p); });
+  var MSG = { rekisteri: 'Kirjoita auton rekisterinumero.', kuvaus: 'Kerro lyhyesti, mitä autolle pitää tehdä.', nimi: 'Kirjoita nimesi.', puhelin: 'Kirjoita puhelinnumero, niin voimme soittaa takaisin.', email: 'Tarkista sähköpostiosoite.' };
+  function check(el) {
+    var v = el.value.trim(), bad = el.required && !v;
+    if (el.name === 'puhelin' && v && v.replace(/\D/g, '').length < 6) bad = true;
+    if (el.type === 'email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) bad = true;
+    el.setAttribute('aria-invalid', bad ? 'true' : 'false');
+    var e = el.parentElement.querySelector('.err'); if (e) e.textContent = bad ? MSG[el.name] : '';
+    return !bad;
+  }
+  var fields = f.querySelectorAll('input[required], textarea[required], input[type=email]');
+  fields.forEach(function (el) {
+    el.addEventListener('blur', function () { if (el.value.trim() || el.getAttribute('aria-invalid') === 'true') check(el); });
+    el.addEventListener('input', function () { if (el.getAttribute('aria-invalid') === 'true') check(el); });
+  });
+  /* Esikatselu: mitään ei lähetetä. Lähetys (Apps Script) lisätään julkaisussa. */
+  f.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var first = null;
+    fields.forEach(function (el) { if (!check(el) && !first) first = el; });
+    if (first) { first.focus(); return; }
+    f.hidden = true;
+    var d = document.getElementById('done'); d.hidden = false; d.focus({ preventScroll: true }); d.scrollIntoView({ block: 'nearest' });
+  });
+})();
