@@ -170,3 +170,7 @@
 /* Perustajarivi heti heron alla, ennen ongelmakortteja (10.12.) */
 .kevyt main > .problem:last-child{padding-bottom:64px;}
 .kevyt .problem .tekija-etu{border-top:0;border-image:none;margin:0 0 3rem;padding-top:3rem;}
+.kevyt .tekija-faktat{list-style:none;margin:0 0 0 auto;padding:0;display:grid;gap:.6rem;flex:none;max-width:22rem;}
+.kevyt .tekija-faktat li{position:relative;padding-left:1.6rem;color:#fff;font-weight:600;line-height:1.35;}
+.kevyt .tekija-faktat li::before{content:"";position:absolute;left:0;top:.2em;width:1rem;height:1rem;border-radius:50%;background:#1e8e3e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat;}
+@media (max-width:860px){.kevyt .problem .tekija-etu{flex-wrap:wrap;}.kevyt .tekija-faktat{margin:1rem 0 0;max-width:none;flex-basis:100%;}}
