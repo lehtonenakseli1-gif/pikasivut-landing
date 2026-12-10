@@ -166,3 +166,7 @@
 .kevyt #aloita{padding-top:0;}
 .kevyt #aloita .service-grid{margin-top:0;}
 .service-card::after,.kevyt .service-card::after,.kevyt #aloita .service-card::after{content:none;display:none;}
+
+/* Etusivun loppu: perustajarivi ilman omaa värijuovaa, ei tyhjää tilaa ennen alatunnistetta (10.12.) */
+.kevyt main > .problem:last-child{padding-bottom:64px;}
+.kevyt .problem .tekija-etu{border-top:0;border-image:none;margin-top:3.5rem;padding-top:0;}
