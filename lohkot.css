@@ -1,0 +1,132 @@
+/* Pikasivut: korttien tilalle koko sivun levyiset värilohkot (Akseli 10.12.2026).
+   Ladataan viimeisenä varit.css:n jälkeen. Korttiruudukot venytetään reunasta reunaan,
+   välit, reunaviivat, varjot ja nousuefektit poistetaan, ja jokainen lohko saa oman vahvan taustavärin.
+   Värikierto: 1 sininen, 2 keltainen, 3 valkoinen, 4 yönsininen. Kahdessa sarakkeessa tulee ruutukuvio. */
+
+:root{--lohko-pad:clamp(2.25rem,1.2rem + 4.5vw,6rem);}
+
+/* ===== Ruudukot reunasta reunaan ===== */
+.problem-grid,.service-grid,.opas-etusivu .opas-kortit{
+  width:100vw;margin-left:calc(50% - 50vw);margin-right:0;gap:0;counter-reset:kortti;}
+.kevyt .problem-grid--4,.opas-etusivu .opas-kortit{grid-template-columns:repeat(2,minmax(0,1fr));gap:0;}
+.service-grid,.opas-etusivu .opas-kortit.kolme{grid-template-columns:repeat(3,minmax(0,1fr));}
+.service-grid{margin-top:calc(2rem + 1vw);margin-bottom:0;}
+.kevyt .problem-grid--4{margin-top:calc(2rem + 1vw);}
+.opas-etusivu .opas-kortit .nosto{grid-column:1 / -1;}
+
+/* Osio, jonka viimeinen asia on lohkorivi, päättyy lohkoihin ilman alapaddingia */
+.kevyt #aloita{padding-bottom:0;}
+.opas-etusivu .opas-ryhma{padding-bottom:0;}
+.opas-etusivu .opas-ryhma-intro{margin-bottom:calc(2rem + 1vw);}
+
+/* ===== Lohko: ei korttia ===== */
+.kevyt .problem .problem-card,.problem-card,.service-card,.kevyt .service-card,.kevyt #aloita .service-card,
+.opas-etusivu .opas-kortit li a,.opas-etusivu .opas-kortit li:not(.nosto) a,
+.opas-etusivu .opas-ryhma:nth-of-type(n) .opas-kortit li:not(.nosto) a{
+  border:0;border-radius:0;box-shadow:none;transform:none;
+  padding:var(--lohko-pad);min-height:clamp(16rem,22vw,26rem);
+  background:var(--lb);color:var(--lt);
+  display:flex;flex-direction:column;justify-content:flex-start;gap:.6rem;position:relative;
+  transition:background .2s ease;}
+.problem-card::before,.service-card::before,.opas-etusivu .opas-kortit li a::before{display:none !important;}
+.opas-etusivu .opas-kortit li{display:flex;}
+.opas-etusivu .opas-kortit li a{width:100%;}
+
+/* Sisältö pysyy luettavan levyisenä */
+.problem-card > *,.service-card > *,.opas-etusivu .opas-kortit a > *{max-width:34rem;}
+
+/* ===== Värikierto ===== */
+:is(.problem-card,.service-card,.opas-etusivu .opas-kortit li){
+  --lb:var(--g-blue);--lt:#fff;--lm:rgba(255,255,255,.82);--lnum:rgba(255,255,255,.55);--lline:rgba(255,255,255,.35);--lacc:#fff;}
+:is(.problem-card,.service-card,.opas-etusivu .opas-kortit li):nth-child(4n+2){
+  --lb:#ffd60a;--lt:#14181f;--lm:#2b2f36;--lnum:rgba(20,24,31,.5);--lline:rgba(20,24,31,.3);--lacc:#14181f;}
+:is(.problem-card,.service-card,.opas-etusivu .opas-kortit li):nth-child(4n+3){
+  --lb:#fff;--lt:var(--ink);--lm:var(--ink-soft);--lnum:var(--g-blue);--lline:#d5d9e3;--lacc:var(--g-blue);}
+:is(.problem-card,.service-card,.opas-etusivu .opas-kortit li):nth-child(4n+4){
+  --lb:var(--yo);--lt:#fff;--lm:var(--yo-teksti);--lnum:var(--tumma-kel);--lline:rgba(255,255,255,.22);--lacc:var(--tumma-kel);}
+/* Oppaiden nosto: aina sininen */
+.opas-etusivu .opas-kortit li.nosto{--lb:var(--g-blue);--lt:#fff;--lm:rgba(255,255,255,.85);--lacc:#fff;}
+
+/* Vihreällä pohjalla (Palvelut) valkoinen lohko erottuu ilman reunaa; tummalla pohjalla (oppaiden 1. ryhmä) yönsininen lohko saa tummemman sävyn */
+.opas-etusivu .opas-ryhma:nth-of-type(1) .opas-kortit li:nth-child(4n+4){--lb:#070d22;}
+.kevyt .problem .problem-card:nth-child(4n+4){--lb:#070d22;}
+
+/* ===== Typografia ===== */
+.problem-card h3,.kevyt .problem .problem-card h3,.service-card h3,.opas-etusivu .opas-kortit h3{
+  font-family:var(--display);font-weight:700;color:var(--lt);
+  font-size:clamp(1.5rem,1.05rem + 1.5vw,2.5rem);line-height:1.15;letter-spacing:-.02em;margin:0 0 .35rem;text-decoration:none;}
+.problem-card p,.kevyt .problem .problem-card p,.service-card p,.opas-etusivu .opas-kortit p{
+  color:var(--lm);font-size:clamp(1.05rem,.95rem + .4vw,1.35rem);line-height:1.55;margin:0;}
+.problem-card:hover h3,.service-card:hover h3{text-decoration:none;}
+
+/* Numero: iso, ohut, lohkon kulmassa */
+.problem-card,.service-card{padding-right:var(--lohko-pad);}
+.problem-card::after,.service-card::after,.kevyt .problem-card::after,.kevyt .service-card::after{
+  content:"0" counter(kortti);position:static;order:-1;align-self:flex-start;
+  background:none;color:var(--lnum);padding:0;margin:0 0 .75rem;
+  font-family:var(--mono);font-size:clamp(.9rem,.8rem + .3vw,1.1rem);font-weight:500;letter-spacing:.08em;}
+
+/* Ongelmalohkon "Näin hoidamme" */
+.kevyt .problem .fix{margin-top:auto;padding-top:1.25rem;border-top:1px solid var(--lline);}
+.kevyt .problem .fix h4{color:var(--lacc);font-size:.8125rem;letter-spacing:.1em;}
+.kevyt .problem .fix p{color:var(--lt);}
+.kevyt .problem .problem-card > p{margin-bottom:1.5rem;}
+
+/* Linkkilohkot: "Lue lisää" alas, hoverissa sävy tummuu ja nuoli liikkuu */
+.sc-more,.opas-etusivu .opas-kortit .lue{color:var(--lacc);font-weight:700;font-size:clamp(1rem,.95rem + .25vw,1.2rem);}
+.service-card .sc-more{margin-top:auto;padding-top:1.5rem;}
+.opas-etusivu .opas-kortit .opas-kortti-ala{margin-top:auto;padding-top:1.5rem;color:var(--lm);max-width:none;}
+.opas-etusivu .opas-kortit .lukuaika{color:var(--lm);}
+.opas-etusivu .opas-kortit .nosto-merkki{color:var(--tumma-kel);font-family:var(--mono);font-size:.875rem;letter-spacing:.08em;text-transform:uppercase;}
+.sc-more,.opas-etusivu .opas-kortit .lue{transition:transform .2s ease;display:inline-block;}
+@media (hover:hover){
+  .service-card:hover,.kevyt .service-card:hover,.kevyt #aloita .service-card:hover,
+  .opas-etusivu .opas-kortit li a:hover,.opas-etusivu .opas-kortit li:not(.nosto) a:hover,
+  .opas-etusivu .opas-ryhma:nth-of-type(n) .opas-kortit a:hover{
+    transform:none;box-shadow:none;border:0;background:color-mix(in srgb,var(--lb) 88%,#000);}
+  :is(.problem-card,.service-card,.opas-etusivu .opas-kortit li):nth-child(4n+3) :is(a:hover),
+  .service-card:nth-child(4n+3):hover,.kevyt #aloita .service-card:nth-child(4n+3):hover{background:#f1f3f8;}
+  .kevyt .problem .problem-card:hover{transform:none;box-shadow:none;}
+  .service-card:hover .sc-more,.opas-etusivu .opas-kortit a:hover .lue{transform:translateX(6px);text-decoration:none;}
+}
+.service-card:focus-visible,.opas-etusivu .opas-kortit a:focus-visible{outline:3px solid var(--tumma-kel);outline-offset:-6px;}
+
+/* ===== Lue myös: koko levyinen tumma kaista, linkit riveinä ===== */
+.related{margin-top:3rem;border:0;background:var(--yo);padding:var(--lohko-pad) 0;
+  box-shadow:0 0 0 100vmax var(--yo);clip-path:inset(0 -100vmax);}
+.related h2{color:#fff;font-size:clamp(1.5rem,1.1rem + 1.2vw,2.25rem);margin:0 0 1.5rem;}
+.related h2::after{display:none;}
+.related ul{gap:0 3rem;}
+.related li{border-top:1px solid rgba(255,255,255,.18);}
+.related a,.related a:hover{background:none;border:0;padding:1.1rem 0;color:#fff;
+  font-size:clamp(1.05rem,.95rem + .45vw,1.4rem);font-weight:500;box-shadow:none;transform:none;}
+.related a::after{color:var(--tumma-kel);transition:transform .2s ease;}
+@media (hover:hover){.related a:hover::after{transform:translateX(6px);} .related a:hover{color:var(--tumma-kel);}}
+
+/* ===== Yhteystiedot: kaksi täyttä värilohkoa, ei kortteja ===== */
+.contact-cards,.yt-teksti .contact-cards{gap:0;}
+.contact-card{border:0 !important;box-shadow:none;transform:none !important;padding:2rem 1.75rem;background:var(--g-blue);color:#fff;}
+.contact-card::before{display:none !important;}
+.contact-card:nth-child(2){background:#ffd60a;color:#14181f;}
+.contact-card .cc-label,.contact-card .cc-note{color:inherit;opacity:.85;}
+.contact-card .cc-icon{background:rgba(255,255,255,.2);}
+.contact-card .cc-icon svg{color:currentColor;}
+.contact-card:nth-child(2) .cc-icon{background:rgba(255,255,255,.55);}
+@media (hover:hover){.contact-card:hover{box-shadow:none;background:color-mix(in srgb,var(--g-blue) 88%,#000);}
+  .contact-card:nth-child(2):hover{background:#f2c800;}}
+
+/* ===== Mobiili: lohkot allekkain ===== */
+@media (max-width:760px){
+  .kevyt .problem-grid--4,.service-grid,.opas-etusivu .opas-kortit,.opas-etusivu .opas-kortit.kolme{grid-template-columns:1fr;}
+  .problem-card,.service-card,.opas-etusivu .opas-kortit li a{min-height:0;}
+  .related ul{grid-template-columns:1fr;}
+}
+@media (min-width:761px) and (max-width:1023px){
+  .service-grid,.opas-etusivu .opas-kortit.kolme{grid-template-columns:1fr;}
+  .service-card,.opas-etusivu .opas-kortit.kolme li a{min-height:0;}
+}
+
+/* Palvelut: 3. lohko tummaksi, ettei valkoinen lohko sulaudu alla olevaan valkoiseen osioon */
+.service-grid .service-card:nth-child(3),.kevyt #aloita .service-card:nth-child(3){
+  --lb:var(--yo);--lt:#fff;--lm:var(--yo-teksti);--lnum:var(--tumma-kel);--lline:rgba(255,255,255,.22);--lacc:var(--tumma-kel);}
+@media (hover:hover){.kevyt #aloita .service-card:nth-child(3):hover{background:#1a2550;}}
