@@ -154,3 +154,10 @@
 .kevyt .hero .ad-preview .ad-top{font-size:clamp(13px,.75rem + .3vw,19px);}
 .kevyt .hero .ad-preview .ad-title{font-size:clamp(20px,1rem + 1vw,38px);}
 .kevyt .hero .ad-preview .ad-desc{font-size:clamp(14.5px,.8rem + .45vw,23px);}
+
+/* Etusivun heron tausta: haalea, itse piirretty hakutulossivu (Akseli 10.12.). Ei logoja eikä kuvakaappausta */
+.kevyt .hero{isolation:isolate;}
+.kevyt .hero::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:url(/hero-hakutulos.svg?v=1) center top/cover no-repeat;opacity:.38;filter:blur(1.5px);}
+.kevyt .hero::after{content:"";position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(ellipse 60% 55% at 50% 50%,var(--o-blue) 30%,rgba(223,231,253,.55) 70%,rgba(223,231,253,.2) 100%);}
