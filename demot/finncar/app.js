@@ -110,6 +110,13 @@
         .catch(function () { b.disabled = false; b.querySelector('span').textContent = 'Katso hinta-arvio'; err.textContent = 'Hinta-arviota ei saatu. Soita meille, niin kerromme hinnan.'; err.hidden = false; });
     });
   });
+  // Palvelulista: vasemman kuvan vaihto rivin mukaan
+  document.querySelectorAll('.sl').forEach(function (sec) {
+    var im = sec.querySelectorAll('.sl-f img'), as = sec.querySelectorAll('[data-sl]');
+    function on(n) { im.forEach(function (x, j) { x.classList.toggle('on', j === n); }); as.forEach(function (x, j) { x.classList.toggle('on', j === n); }); }
+    as.forEach(function (a) { var n = +a.dataset.sl; a.addEventListener('mouseenter', function () { on(n); }); a.addEventListener('focus', function () { on(n); }); });
+    if (as.length) as[0].classList.add('on');
+  });
   // Arvostelukaruselli: keskimmäinen kokonaan, kaksi kummallakin puolella
   document.querySelectorAll('[data-rk]').forEach(function (rk) {
     var t = rk.querySelector('.rk-t'), cs = [].slice.call(t.children), n = cs.length, cur = 0, c = null;
