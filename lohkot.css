@@ -161,3 +161,8 @@
   background:url(/hero-hakutulos.svg?v=1) center top/cover no-repeat;opacity:.38;filter:blur(1.5px);}
 .kevyt .hero::after{content:"";position:absolute;inset:0;z-index:-1;
   background:radial-gradient(ellipse 60% 55% at 50% 50%,var(--o-blue) 30%,rgba(223,231,253,.55) 70%,rgba(223,231,253,.2) 100%);}
+
+/* Etusivu: Palvelut-otsikko ja palvelulohkojen numerot pois, lohkot alkavat suoraan (Akseli 10.12.) */
+.kevyt #aloita{padding-top:0;}
+.kevyt #aloita .service-grid{margin-top:0;}
+.service-card::after,.kevyt .service-card::after,.kevyt #aloita .service-card::after{content:none;display:none;}
