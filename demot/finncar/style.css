@@ -625,3 +625,46 @@ p{text-wrap:pretty}
 @media (max-width:900px){.sl-g{grid-template-columns:minmax(0,1fr)}.sl-l{position:static}.sl-f{display:none}.sl-list a{padding:1.2rem 0}}
 .hs .disp em{font-weight:inherit}
 @media (max-width:900px){.sl-list a.on .sl-n{color:inherit}}
+
+/* frontend-design-korjaukset 11.12. */
+/* 2) logon alateksti tavallisella kirjoitusasulla */
+.logo small{text-transform:none;letter-spacing:.01em;font-size:.78rem}
+@media (max-width:900px){.logo small{font-size:.72rem}}
+/* 4) vikadiagnostiikka: ei ruudukkoa eikä hehkua, aalto pääosassa */
+.dg{background:var(--k)!important;background-image:none!important}
+.dg::before{display:none}
+.dg-w{height:150px}
+.dg-p{stroke-width:3}
+.dg-w circle,.dg-s li::before{fill:var(--k);background:var(--k)}
+.dg-w circle{stroke-width:3}
+.pkb{background:linear-gradient(180deg,transparent 3.5rem,var(--k) 3.5rem)}
+@media (max-width:640px){.pkb{background:linear-gradient(180deg,transparent 2rem,var(--k) 2rem)}}
+/* 6) ei nuolia: viiva kasvaa ja teksti keltaistuu */
+.pk-b{gap:0}
+.dg-a{display:inline-block;position:relative;padding-bottom:.55rem;gap:0}
+.dg-a span{background:none;padding:0;transition:color .25s}
+.dg-a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:2.4rem;background:var(--bt);transition:width .35s cubic-bezier(.2,.7,.2,1)}
+.dg-a:hover::after,.dg-a:focus-visible::after{width:100%}
+.dg-a:hover span,.dg-a:focus-visible span{color:var(--bt)}
+.dg-a:focus-visible{outline:none}
+.sl-list a{grid-template-columns:minmax(0,1fr)}
+/* Alasivut samaan mustaan teemaan kuin etusivu (11.12.) */
+body.sub{--k:#fff;--w:#0a0a0a;--p:#151515;--l:#2a2a2a;--t:#a8a8a8;--g:#161616;background:#0a0a0a;color:#fff}
+.sub .head{background:#0a0a0a;color:#fff}.sub .head .w{border-bottom-color:rgba(255,255,255,.08)}
+.sub .burger b{background:#fff}
+.sub .tnav .tn-tel{color:var(--bt)}
+.sub .head .wm2 svg circle{fill:#fff}.sub .head .wm2 svg circle.on,.sub .head .wm2 svg circle.d{fill:var(--bt)}
+.sub .tb{background:#0a0a0a;border-bottom:1px solid rgba(255,255,255,.06)}
+.sub .lbl{border-color:rgba(255,255,255,.35)}
+.sub .cta{background:#151515;color:#fff}
+.sub .rv{background:#141414}
+.sub .chk-h{color:var(--bt)}
+.sub .cta .btn.ghost{color:#fff}.sub .cta .btn.ghost:hover{background:#fff;color:#0a0a0a}
+.sub .btn.alt{background:var(--b);color:#151515}.sub .btn.alt:hover{background:var(--b2)}
+.sub .foot{--k:#0a0a0a;--w:#fff;background:#0a0a0a;border-top:1px solid rgba(255,255,255,.08)}
+.sub .tp .form,.sub .ct .form{background:#151515;border-color:#2a2a2a}
+.sub .f input,.sub .f select,.sub .f textarea,.sub .tp .f input,.sub .tp .f select,.sub .tp .f textarea{background:#0a0a0a;color:#fff;border-bottom:2px solid #2f2f2f}
+.sub .f input:focus,.sub .f select:focus,.sub .f textarea:focus{background:#0a0a0a;border-bottom-color:var(--bt)}
+.sub .f ::placeholder{color:#7a7a7a}
+.sub .f select option{background:#151515;color:#fff}
+.sub .burger-p,.sub .burger[open] summary{--k:#0a0a0a;--w:#fff}.sub .burger[open] summary{border-color:#fff}.sub .burger[open] summary b{background:#fff}
