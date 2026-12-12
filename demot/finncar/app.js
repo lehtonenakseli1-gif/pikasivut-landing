@@ -157,6 +157,18 @@
     window.addEventListener('resize', fit);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit); fit();
   });
+  // Palvelusivujen taulukko: viivat piirtyvät kerran näkyviin tullessa
+  var ptb = document.querySelector('.ps-tb');
+  if (ptb) {
+    var tbl = ptb.querySelector('table');
+    var setw = function () { ptb.style.setProperty('--tw', tbl.offsetWidth + 'px'); };
+    setw(); addEventListener('resize', setw);
+    ptb.querySelectorAll('tr').forEach(function (r, i) { r.style.setProperty('--i', i); });
+    if ('IntersectionObserver' in window) {
+      var po = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { ptb.classList.add('in'); po.disconnect(); } }, { threshold: .2 });
+      po.observe(ptb);
+    } else ptb.classList.add('in');
+  }
   var f = document.getElementById('qf');
   if (!f) return;
   var sel = document.getElementById('palvelu'), pre = new URLSearchParams(location.search).get('palvelu');
