@@ -84,30 +84,105 @@
   document.querySelectorAll('[data-palvelu]').forEach(function (a) {
     a.addEventListener('click', function () { var s = document.getElementById('palvelu'); if (s && a.dataset.palvelu) s.value = a.dataset.palvelu; });
   });
-  // Heron pikalomake → n8n (data-endpoint) vastaa hinta-arviolla. Tyhjä endpoint = demotila: ei lähetetä mitään.
-  // Odotettu vastaus: JSON { hinta: "290–340 €", teksti?: "..." } tai pelkkä teksti.
+  // Hinta-arvio → n8n (13.12.). Tietomuoto: N8N.md.
+  // data-endpoint = n8n-webhookin osoite. Tyhjä = demotila: näytetään esimerkkivastaus, mitään ei lähetetä.
+  // data-varaus = varauksen webhook; tyhjä = sama osoite kuin data-endpoint (n8n erottaa vaiheet kentästä "vaihe").
   document.querySelectorAll('[data-pk]').forEach(function (f) {
-    var rek = f.elements.rekisteri, km = f.elements.km, pal = f.elements.palvelu, err = f.querySelector('.pk-e'),
-        ok = f.querySelector('.pk-ok'), q = f.querySelector('.pk-q'), v = f.querySelector('.pk-v'), b = f.querySelector('.pk-b');
+    var E = f.elements, rek = E.rekisteri, km = E.km, pal = E.palvelu, err = f.querySelector('.pk-e'),
+        ok = f.querySelector('.pk-ok'), q = f.querySelector('.pk-q'), v = f.querySelector('.pk-v'), b = f.querySelector('.pk-b'),
+        tx = f.querySelector('.pk-t'), inc = f.querySelector('.pk-in'), aj = f.querySelector('.pk-aj'), dd = f.querySelector('.pk-dd'),
+        yt = f.querySelector('.pk-yt'), vb = f.querySelector('.pk-vb'), e2 = f.querySelector('.pk-e2'), dn = f.querySelector('.pk-dn');
+    var demo = !f.dataset.endpoint, arvio = null, aika = null;
+    var PV = ['su', 'ma', 'ti', 'ke', 'to', 'pe', 'la'];
     rek.addEventListener('input', function () { rek.value = rek.value.toUpperCase().replace(/[^A-ZÅÄÖ0-9-]/g, ''); });
     km.addEventListener('input', function () { var d = km.value.replace(/\D/g, '').slice(0, 7); km.value = d.replace(/\B(?=(\d{3})+(?!\d))/g, ' '); });
     function bad(el, good) { el.setAttribute('aria-invalid', good ? 'false' : 'true'); return !good; }
-    function show(t) { f.classList.add('sent'); ok.hidden = false; v.textContent = t; }
-    f.querySelector('.pk-x').addEventListener('click', function () { f.classList.remove('sent'); ok.hidden = true; b.disabled = false; b.querySelector('span').textContent = 'Katso hinta-arvio'; rek.focus(); });
+    function busy(btn, on, t) { btn.disabled = on; (btn.querySelector('span') || btn).textContent = t; }
+    function post(url, data) {
+      return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+        .then(function (r) { if (!r.ok) throw 0; return r.text(); })
+        .then(function (t) { try { return JSON.parse(t); } catch (x) { return { hinta: t }; } });
+    }
+    // Aika: "2026-12-15T08:00" tai { aika: "...", id?: "...", teksti?: "..." }
+    function slot(a) { a = typeof a === 'string' ? { aika: a } : a; var d = new Date(a.aika); return { id: a.id || a.aika, aika: a.aika, d: d, teksti: a.teksti }; }
+    function pvm(d) { return PV[d.getDay()] + ' ' + d.getDate() + '.' + (d.getMonth() + 1) + '.'; }
+    function klo(d) { return d.getHours() + '.' + ('0' + d.getMinutes()).slice(-2); }
+    function ajat(lista) {
+      dd.innerHTML = ''; aika = null; yt.hidden = true;
+      var ryhmat = {};
+      (lista || []).map(slot).filter(function (s) { return !isNaN(s.d); }).forEach(function (s) {
+        var k = s.aika.slice(0, 10); (ryhmat[k] = ryhmat[k] || []).push(s);
+      });
+      var ks = Object.keys(ryhmat).sort();
+      ks.forEach(function (k) {
+        var row = document.createElement('div'); row.className = 'pk-dy';
+        var h = document.createElement('span'); h.className = 'pk-dl'; h.textContent = pvm(ryhmat[k][0].d); row.appendChild(h);
+        ryhmat[k].forEach(function (s) {
+          var t = document.createElement('button'); t.type = 'button'; t.className = 'pk-tm'; t.textContent = klo(s.d);
+          t.setAttribute('aria-pressed', 'false'); t.setAttribute('aria-label', pvm(s.d) + ' klo ' + klo(s.d));
+          t.addEventListener('click', function () {
+            dd.querySelectorAll('.pk-tm').forEach(function (x) { x.setAttribute('aria-pressed', x === t ? 'true' : 'false'); });
+            aika = s; yt.hidden = false; vb.textContent = 'Varaa ' + pvm(s.d) + ' klo ' + klo(s.d); E.nimi.focus();
+          });
+          row.appendChild(t);
+        });
+        dd.appendChild(row);
+      });
+      aj.hidden = !ks.length;
+    }
+    function nayta(j) {
+      arvio = j || {}; f.classList.add('sent'); ok.hidden = false; dn.hidden = true;
+      q.textContent = (arvio.auto ? arvio.auto + ', ' : rek.value + ', ') + km.value + ' km, ' + pal.value.toLowerCase();
+      v.textContent = arvio.hinta || 'Hinta kerrotaan puhelimessa';
+      tx.textContent = arvio.teksti || ''; tx.hidden = !arvio.teksti;
+      inc.innerHTML = ''; (arvio.sisaltaa || []).forEach(function (x) { var li = document.createElement('li'); li.textContent = x; inc.appendChild(li); });
+      inc.hidden = !(arvio.sisaltaa || []).length;
+      ajat(arvio.ajat);
+      ok.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+    function esimerkki() {
+      // Demotila: esimerkkivastaus, jotta kulun voi näyttää ilman n8n:ää. Hinta ja sisältö eivät ole FinnCarin oikeita.
+      var lista = [], d = new Date(); d.setHours(0, 0, 0, 0);
+      for (var n = 0; lista.length < 9; n++) {
+        d.setDate(d.getDate() + 1); if (d.getDay() === 0 || d.getDay() === 6) continue;
+        ['08:00', '10:30', '13:00'].forEach(function (t) { var x = new Date(d); x.setHours(+t.slice(0, 2), +t.slice(3)); lista.push(x.getFullYear() + '-' + ('0' + (x.getMonth() + 1)).slice(-2) + '-' + ('0' + x.getDate()).slice(-2) + 'T' + t); });
+      }
+      return { arvio_id: 'demo', hinta: 'Esimerkki: noin 290 €', teksti: 'Demotila: hinta ja sisältö tulevat n8n:stä, kun lomake on kytketty.',
+        sisaltaa: ['Moottoriöljy ja öljynsuodatin', 'Ilmansuodatin', 'Tarkastus huolto-ohjelman mukaan', 'Merkintä sähköiseen huoltokirjaan'], ajat: lista.slice(0, 9) };
+    }
+    f.querySelector('.pk-x').addEventListener('click', function () {
+      f.classList.remove('sent'); ok.hidden = true; aj.hidden = true; yt.hidden = true; e2.hidden = true; busy(b, false, 'Katso hinta-arvio'); rek.focus();
+    });
     f.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (f.classList.contains('sent')) { if (!yt.hidden) vb.click(); return; }
       var r = rek.value.replace(/-/g, ''), k = km.value.replace(/\D/g, '');
       var n = [bad(rek, /^[A-ZÅÄÖ]{1,3}[0-9]{1,3}$/.test(r)), bad(km, k.length > 0 && +k < 2000000), bad(pal, !!pal.value)].filter(Boolean).length;
       if (n) { err.textContent = 'Tarkista punaisella merkityt kentät.'; err.hidden = false; f.querySelector('[aria-invalid="true"]').focus(); return; }
       err.hidden = true;
-      var data = { rekisteri: rek.value, km: +k, palvelu: pal.value, lahde: 'pikalomake', sivu: location.pathname };
-      q.textContent = rek.value + ' · ' + km.value + ' km · ' + pal.value;
-      if (!f.dataset.endpoint) { console.info('Pikalomake (demo, ei lähetetty):', data); show('Hinta-arvio näkyy tässä.'); return; }
-      b.disabled = true; b.querySelector('span').textContent = 'Haetaan hinta-arviota…';
-      fetch(f.dataset.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
-        .then(function (res) { if (!res.ok) throw 0; return res.text(); })
-        .then(function (t) { var j; try { j = JSON.parse(t); } catch (x) { j = null; } show(j ? (j.hinta || j.teksti || j.output || t) : t); })
-        .catch(function () { b.disabled = false; b.querySelector('span').textContent = 'Katso hinta-arvio'; err.textContent = 'Hinta-arviota ei saatu. Soita meille, niin kerromme hinnan.'; err.hidden = false; });
+      var data = { vaihe: 'arvio', rekisteri: rek.value, km: +k, palvelu: pal.value, sivu: location.pathname };
+      if (demo) { console.info('Hinta-arvio (demo, ei lähetetty):', data); nayta(esimerkki()); return; }
+      busy(b, true, 'Haetaan hinta-arviota…');
+      post(f.dataset.endpoint, data).then(function (j) { busy(b, false, 'Katso hinta-arvio'); nayta(j); })
+        .catch(function () { busy(b, false, 'Katso hinta-arvio'); err.textContent = 'Hinta-arviota ei saatu. Soita 045 665 9929, niin kerromme hinnan.'; err.hidden = false; });
+    });
+    vb.addEventListener('click', function () {
+      var nimi = E.nimi.value.trim(), puh = E.puhelin.value.replace(/[^\d+]/g, '');
+      var n = [bad(E.nimi, nimi.length > 1), bad(E.puhelin, puh.length >= 7)].filter(Boolean).length;
+      if (!aika || n) { e2.textContent = aika ? 'Kirjoita nimi ja puhelinnumero.' : 'Valitse ensin aika.'; e2.hidden = false; return; }
+      e2.hidden = true;
+      var data = { vaihe: 'varaus', arvio_id: arvio.arvio_id || null, aika: aika.aika, aika_id: aika.id, nimi: nimi, puhelin: E.puhelin.value.trim(),
+                   rekisteri: rek.value, km: +km.value.replace(/\D/g, ''), palvelu: pal.value, hinta: arvio.hinta || null, sivu: location.pathname };
+      var valmis = function (j) {
+        if (j && j.ok === false) { e2.textContent = j.viesti || 'Aika ehdittiin varata. Valitse toinen aika.'; e2.hidden = false; if (j.ajat) ajat(j.ajat); busy(vb, false, 'Varaa aika'); return; }
+        aj.hidden = true; yt.hidden = true; inc.hidden = true; tx.hidden = true;
+        v.textContent = 'Aika varattu'; dn.textContent = (j && j.viesti) || ('Nähdään ' + pvm(aika.d) + ' klo ' + klo(aika.d) + ', Järvisilta 2, Espoo. Vahvistamme ajan puhelimitse.');
+        dn.hidden = false;
+      };
+      if (demo) { console.info('Varaus (demo, ei lähetetty):', data); valmis({ ok: true }); return; }
+      busy(vb, true, 'Varataan…');
+      post(f.dataset.varaus || f.dataset.endpoint, data).then(valmis)
+        .catch(function () { busy(vb, false, 'Varaa aika'); e2.textContent = 'Varaus ei mennyt perille. Soita 045 665 9929, niin varaamme ajan.'; e2.hidden = false; });
     });
   });
   // Palvelulista: vasemman kuvan vaihto rivin mukaan
