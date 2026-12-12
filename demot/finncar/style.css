@@ -668,3 +668,4 @@ body.sub{--k:#fff;--w:#0a0a0a;--p:#151515;--l:#2a2a2a;--t:#a8a8a8;--g:#161616;ba
 .sub .f ::placeholder{color:#7a7a7a}
 .sub .f select option{background:#151515;color:#fff}
 .sub .burger-p,.sub .burger[open] summary{--k:#0a0a0a;--w:#fff}.sub .burger[open] summary{border-color:#fff}.sub .burger[open] summary b{background:#fff}
+.sub .sl{--k:#0a0a0a;--w:#fff;--l:#dcd6c8;--t:#4a524d;--p:#f2efe7}
