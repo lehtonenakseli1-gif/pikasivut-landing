@@ -195,18 +195,21 @@
   // Arvostelukaruselli: keskimmäinen kokonaan, kaksi kummallakin puolella
   document.querySelectorAll('[data-rk]').forEach(function (rk) {
     var t = rk.querySelector('.rk-t'), cs = [].slice.call(t.children), n = cs.length, cur = 0, c = null;
+    var mq = window.matchMedia('(max-width: 700px)'), hs = [];
     function fit() {
-      var h = 0; cs.forEach(function (e) { e.style.height = 'auto'; h = Math.max(h, e.offsetHeight); });
+      var h = 0; hs = [];
+      cs.forEach(function (e) { e.style.height = 'auto'; hs.push(e.offsetHeight); h = Math.max(h, e.offsetHeight); });
       cs.forEach(function (e) { e.style.height = ''; }); t.style.setProperty('--rkh', h + 'px'); draw();
     }
     function draw() {
-      var w = cs[cur === 0 ? 1 : 0].offsetWidth, X = [0, .82, 1.38];
+      var m = mq.matches, w = m ? t.offsetWidth : cs[cur === 0 ? 1 : 0].offsetWidth, X = m ? [0, 1.06, 2.12] : [0, .82, 1.38];
+      if (m && hs[cur]) t.style.setProperty('--rkh', hs[cur] + 'px');
       cs.forEach(function (e, i) {
         var o = ((i - cur) % n + n) % n; if (o > n / 2) o -= n;
         var a = Math.abs(o);
         e.dataset.o = o;
-        e.style.transform = 'translateX(' + (Math.sign(o) * (X[Math.min(a, 2)] + (a > 2 ? .5 : 0)) * w) + 'px) scale(' + (a === 0 ? 1 : a === 1 ? .88 : .76) + ')';
-        e.style.opacity = a === 0 ? 1 : a === 1 ? .55 : a === 2 ? .3 : 0;
+        e.style.transform = 'translateX(' + (Math.sign(o) * (X[Math.min(a, 2)] + (a > 2 ? .5 : 0)) * w) + 'px) scale(' + (m || a === 0 ? 1 : a === 1 ? .88 : .76) + ')';
+        e.style.opacity = a === 0 ? 1 : m ? 0 : a === 1 ? .55 : a === 2 ? .3 : 0;
         e.style.zIndex = 10 - a;
         e.style.pointerEvents = a > 2 ? 'none' : '';
         e.setAttribute('aria-hidden', a === 0 ? 'false' : 'true');
@@ -216,7 +219,7 @@
     function go(d) { cur = ((cur + d) % n + n) % n; draw(); restart(); }
     // Automaattinen vaihto 5 s välein; tauko hiiren tai kohdistuksen ollessa karusellissa ja piilotetulla välilehdellä
     var timer = null, hold = false, still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function restart() { clearInterval(timer); if (!still && !hold) timer = setInterval(function () { if (!document.hidden) { cur = (cur + 1) % n; draw(); } }, 5000); }
+    function restart() { clearInterval(timer); if (!still && !hold && !mq.matches) timer = setInterval(function () { if (!document.hidden) { cur = (cur + 1) % n; draw(); } }, 5000); }
     rk.addEventListener('mouseenter', function () { hold = true; restart(); });
     rk.addEventListener('mouseleave', function () { hold = false; restart(); });
     rk.addEventListener('focusin', function () { hold = true; restart(); });
@@ -230,6 +233,7 @@
     t.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
     t.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); x0 = null; });
     window.addEventListener('resize', fit);
+    if (mq.addEventListener) mq.addEventListener('change', function () { fit(); restart(); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit); fit();
   });
   // Palvelut-hakemisto: hiiren alla oleva nimi vaihtaa oikean puolen sisällön

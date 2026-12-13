@@ -760,3 +760,23 @@ body.sub{--k:#fff;--w:#0a0a0a;--p:#151515;--l:#2a2a2a;--t:#a8a8a8;--g:#161616;ba
 .pk-dn{font-size:1rem;line-height:1.5}
 .pkb .pk.sent .pk-ok{grid-row:1 / span 4;align-self:start}
 @media (max-width:640px){.pk-yt{grid-template-columns:1fr}.pk-vb{justify-self:stretch}.pk-dl{width:100%}}
+/* Arvostelukaruselli puhelimessa: yksi kortti koko leveydellä, korkeus kortin mukaan, nuolet ylhäällä (13.12.) */
+@media (max-width:700px){
+.rk{display:flex;flex-direction:column}
+.rk-n{order:-1;justify-content:flex-start;margin:0 0 1rem;gap:.9rem}
+.rk-b{width:2.8rem;height:2.8rem}
+.rk-t{-webkit-mask-image:none;mask-image:none;transition:height .45s cubic-bezier(.2,.7,.2,1)}
+.rk .rq,.rk .rq[data-o="0"]{left:0;width:100%;margin-left:0;padding:1.4rem 1.3rem}
+.rk .rq blockquote{font-size:1rem}
+}
+.tb [data-status]::before{display:none}
+.sub .tb [data-status]{color:#fff}
+/* Laaduntarkistus 13.12.: kontrastikorjaukset */
+.p3-n a{color:#7a7a7a}
+@media (max-width:900px){.p3-n a{color:#fff}}
+.sub .ct dt,.sub .tp dt{color:#9a9a9a}
+.sub .ct .map iframe,.sub .tp .map iframe{filter:invert(.92) hue-rotate(180deg) grayscale(1) contrast(.9) brightness(.85)}
+.sub .form .btn{background:#f7e64a;color:#0a0a0a}.sub .form .btn:hover,.sub .form .btn:focus-visible{background:#fff;color:#0a0a0a}
+/* Logo samanväriseksi kaikilla sivuilla (13.12.): keltainen C, valkoinen teksti */
+.sub .head .wm2 svg circle,.sub .head .wm2 svg circle.on{fill:var(--bt)}.sub .head .wm2 svg circle.d{fill:#0a0a0a}
+.foot .wm2{color:#fff}
