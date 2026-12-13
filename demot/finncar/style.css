@@ -983,3 +983,7 @@ body.sub{--k:#fff;--w:#0a0a0a;--p:#151515;--l:#2a2a2a;--t:#a8a8a8;--g:#161616;ba
 .pk .pk-pk input{color:#fff;padding:.3rem .95rem;min-width:9.5rem;font:500 .95rem var(--bd,inherit)}
 .pk .pk-pk input::-webkit-calendar-picker-indicator{filter:invert(1);opacity:.8;cursor:pointer}
 .pk .pk-pk input:focus{outline:none;border-color:var(--bt)}
+/* Keltainen nappi: ei alaviivaa, ei tekstin varjoa, teksti pysyy mustana (13.12. ilta) */
+.pk .pk-b,.pk .pk-b *,.pk .pk-vb{text-shadow:none!important}
+.pk .pk-b::after,.pk .pk-b::before{display:none!important}
+.pk .pk-b:hover span,.pk .pk-b:focus-visible span{color:inherit}
