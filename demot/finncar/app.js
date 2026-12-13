@@ -342,9 +342,9 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit); fit();
   });
   // Palvelut-hakemisto: hiiren alla oleva nimi vaihtaa oikean puolen sisällön
-  var p3n = document.querySelectorAll('.p3-n a'), p3c = document.querySelectorAll('.p3-c');
+  var p3n = document.querySelectorAll('.p3-n a'), p3c = document.querySelectorAll('.p3-c'), p3b = document.querySelectorAll('.pp-bg img');
   p3n.forEach(function (n) {
-    var on = function () { p3n.forEach(function (x) { x.classList.toggle('on', x === n); }); p3c.forEach(function (c) { c.classList.toggle('on', c.dataset.c === n.dataset.i); }); };
+    var on = function () { p3n.forEach(function (x) { x.classList.toggle('on', x === n); }); p3c.forEach(function (c) { c.classList.toggle('on', c.dataset.c === n.dataset.i); }); p3b.forEach(function (im, j) { im.classList.toggle('on', String(j) === n.dataset.i); }); };
     n.addEventListener('mouseenter', on); n.addEventListener('focus', on);
   });
   // Palvelusivujen taulukko: viivat piirtyvät kerran näkyviin tullessa
