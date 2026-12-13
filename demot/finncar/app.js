@@ -25,6 +25,12 @@
     /* Numerot toimivat aina; aukiolo näkyy vain tekstinä */
   }
   document.querySelectorAll('[data-call-info]').forEach(function (a) { a.dataset.tel = a.getAttribute('href'); });
+  /* Mittaus: tapahtumat dataLayeriin, GTM tekee niistä konversiot. Ei henkilötietoja. */
+  window.fcTrack = function (ev, x) { (window.dataLayer = window.dataLayer || []).push(Object.assign({ event: ev }, x || {})); };
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="tel:"]');
+    if (a) fcTrack('soitto', { sijainti: a.closest('.bar') ? 'alapalkki' : a.closest('.head, .tnav, .burger') ? 'yläpalkki' : 'sivu' });
+  });
   refresh(); setInterval(refresh, 60000);
   /* Vikadiagnostiikka: signaaliviiva piirtyy, kun osio tulee näkyviin */
   var dg = document.querySelector('.dg');
@@ -99,8 +105,9 @@
     function bad(el, good) { el.setAttribute('aria-invalid', good ? 'false' : 'true'); return !good; }
     function busy(btn, on, t) { btn.disabled = on; (btn.querySelector('span') || btn).textContent = t; }
     function post(url, data) {
-      return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
-        .then(function (r) { if (!r.ok) throw 0; return r.text(); })
+      var ac = window.AbortController ? new AbortController() : null, to = ac && setTimeout(function () { ac.abort(); }, 15000);
+      return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), signal: ac ? ac.signal : undefined })
+        .then(function (r) { clearTimeout(to); if (!r.ok) throw 0; return r.text(); }, function (x) { clearTimeout(to); throw x; })
         .then(function (t) { try { return JSON.parse(t); } catch (x) { return { hinta: t }; } });
     }
     // Aika: "2026-12-15T08:00" tai { aika: "...", id?: "...", teksti?: "..." }
@@ -138,6 +145,7 @@
       inc.innerHTML = ''; (arvio.sisaltaa || []).forEach(function (x) { var li = document.createElement('li'); li.textContent = x; inc.appendChild(li); });
       inc.hidden = !(arvio.sisaltaa || []).length;
       ajat(arvio.ajat);
+      fcTrack('hinta_arvio', { palvelu: pal.value, demo: demo });
       ok.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }
     function esimerkki() {
@@ -175,6 +183,8 @@
                    rekisteri: rek.value, km: +km.value.replace(/\D/g, ''), palvelu: pal.value, hinta: arvio.hinta || null, sivu: location.pathname };
       var valmis = function (j) {
         if (j && j.ok === false) { e2.textContent = j.viesti || 'Aika ehdittiin varata. Valitse toinen aika.'; e2.hidden = false; if (j.ajat) ajat(j.ajat); busy(vb, false, 'Varaa aika'); return; }
+        if (!j || j.ok !== true) { busy(vb, false, 'Varaa aika'); e2.textContent = 'Varaus ei mennyt perille. Soita 045 665 9929, niin varaamme ajan.'; e2.hidden = false; return; }
+        fcTrack('ajanvaraus', { palvelu: pal.value, demo: demo });
         aj.hidden = true; yt.hidden = true; inc.hidden = true; tx.hidden = true;
         v.textContent = 'Aika varattu'; dn.textContent = (j && j.viesti) || ('Nähdään ' + pvm(aika.d) + ' klo ' + klo(aika.d) + ', Järvisilta 2, Espoo. Vahvistamme ajan puhelimitse.');
         dn.hidden = false;
@@ -280,7 +290,7 @@
     var first = null;
     fields.forEach(function (el) { if (!check(el) && !first) first = el; });
     if (first) { first.focus(); return; }
-    f.hidden = true;
+    f.hidden = true; fcTrack('tarjouspyynto', { palvelu: sel.value || 'ei valittu', demo: true });
     var d = document.getElementById('done'); d.hidden = false; d.focus({ preventScroll: true }); d.scrollIntoView({ block: 'nearest' });
   });
 })();
