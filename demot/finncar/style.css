@@ -1015,3 +1015,6 @@ body:has(.vf) .foot{background:#16181b}
 .vf::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,var(--bt) 0 56px,transparent 56px 96px);opacity:.9}
 .vf-f .pk-r input::placeholder{color:#5d636b}
 .vf-f .pk-op{background:#262a2f}
+/* Varaa aika: yläpalkki musta kuten muilla sivuilla, auton tieviiva ei saa mennä otsikon päälle (13.12. ilta) */
+body:has(.vf) .head,body:has(.vf) .top-w{background:#0a0a0a}
+.vf-c .cm{overflow:hidden}
