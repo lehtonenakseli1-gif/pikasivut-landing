@@ -979,3 +979,7 @@ body.sub{--k:#fff;--w:#0a0a0a;--p:#151515;--l:#2a2a2a;--t:#a8a8a8;--g:#161616;ba
 .pk .pk-ku textarea{max-width:none;font-size:1.05rem;min-height:3.2rem}
 .pk .pk-ku textarea::placeholder{color:#5c5c5c}
 @media (max-width:640px){.pk-yt{grid-template-columns:1fr}.pk-yt .pk-vb{justify-self:stretch}}
+/* Kalenterikenttä: teksti näkyviin (13.12. ilta) */
+.pk .pk-pk input{color:#fff;padding:.3rem .95rem;min-width:9.5rem;font:500 .95rem var(--bd,inherit)}
+.pk .pk-pk input::-webkit-calendar-picker-indicator{filter:invert(1);opacity:.8;cursor:pointer}
+.pk .pk-pk input:focus{outline:none;border-color:var(--bt)}
