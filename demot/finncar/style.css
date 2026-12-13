@@ -987,3 +987,14 @@ body.sub{--k:#fff;--w:#0a0a0a;--p:#151515;--l:#2a2a2a;--t:#a8a8a8;--g:#161616;ba
 .pk .pk-b,.pk .pk-b *,.pk .pk-vb{text-shadow:none!important}
 .pk .pk-b::after,.pk .pk-b::before{display:none!important}
 .pk .pk-b:hover span,.pk .pk-b:focus-visible span{color:inherit}
+/* Palveluvalikko ei saa leikkautua, lomakkeissa ei tekstin varjoja (13.12. ilta) */
+.vf{overflow:visible}
+.pk,.pk *{text-shadow:none}
+.pk .pk-op{z-index:40;max-height:none}
+.pk .pk-c input{border-radius:4px}
+.vf{overflow-x:clip;overflow-y:visible}
+/* Yhteystietokentät eivät saa periä hinta-arviorivin asettelua (13.12. ilta) */
+.pkb .pk-yt .pk-f{grid-row:auto;align-self:end}
+.pk-yt>label:nth-of-type(1){grid-column:1}.pk-yt>label:nth-of-type(2){grid-column:2}
+.pk-yt .pk-ku{grid-column:1 / -1!important}
+@media (max-width:640px){.pk-yt>label:nth-of-type(1),.pk-yt>label:nth-of-type(2){grid-column:1}}
