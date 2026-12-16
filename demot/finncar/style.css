@@ -1018,3 +1018,48 @@ body:has(.vf) .foot{background:#16181b}
 /* Varaa aika: yläpalkki musta kuten muilla sivuilla, auton tieviiva ei saa mennä otsikon päälle (13.12. ilta) */
 body:has(.vf) .head,body:has(.vf) .top-w{background:#0a0a0a}
 .vf-c .cm{overflow:hidden}
+
+/* Tarjouslomake 16.12. (Kyläsaaren malli FinnCarin teemaan): pk-luokat + tf-lisäosat */
+.tf textarea{width:100%;background:transparent;border:0;border-bottom:2px solid rgba(255,255,255,.4);color:#fff;font:400 1.05rem/1.45 var(--hd);padding:.5rem 0;resize:vertical;min-height:4.5rem;border-radius:0;outline:none}
+.tf textarea::placeholder{color:#555}
+.tf textarea:focus,.tf input:focus{border-bottom-color:var(--bt)}
+.tf input[aria-invalid="true"]{border-bottom-color:#e5484d}
+.tf-more{justify-self:start;background:none;border:0;border-bottom:1px dashed rgba(255,255,255,.35);color:var(--bt);font:600 .95rem var(--hd);padding:.35rem 0;cursor:pointer;text-align:left}
+.tf-more span{color:#9a9a9a;font-weight:400}
+.tf-more:hover{border-bottom-color:var(--bt)}
+.tf-x{display:grid;gap:1.3rem}.tf-x[hidden],.tf-lupa[hidden],.tf-ok[hidden],.tf-ask[hidden],.tf .pk-e[hidden]{display:none}
+.tf-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.3rem clamp(1.2rem,2.4vw,2.4rem)}
+.tf-lupa{display:flex;gap:.7rem;align-items:flex-start;color:#cfcfcf;font-size:.92rem;line-height:1.45;cursor:pointer}
+.tf-lupa input{flex:0 0 auto;width:1.15rem;height:1.15rem;margin-top:.15rem;accent-color:var(--bt)}
+.tf-lupa a,.tf-ts a,.tf-ask a{color:#fff}
+.tf-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.tf-ts{margin:0;color:#8f8f8f;font-size:.82rem}
+.tf .pk-e{margin:0;color:#ff8a8d;font-size:.95rem}
+.tf-ok{outline:none}
+.tf-ok-h{font:700 clamp(1.4rem,2.2vw,1.9rem)/1.15 var(--hd);color:#fff;margin:0}
+.tf-ok-p{margin:.5rem 0 0;color:#cfcfcf;max-width:40rem}
+.tf-ask{margin-top:1.2rem;padding-top:1rem;border-top:1px solid #2a2a2a;color:#cfcfcf}
+.tf-ask p{margin:0 0 .8rem}
+.tf-ab{display:flex;flex-wrap:wrap;gap:.7rem}
+.tf-ab button{font:700 .95rem var(--hd);padding:.75rem 1.2rem;border:0;cursor:pointer;background:var(--bt);color:#0a0a0a}
+.tf-ab .tf-n{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
+.tf-ad{color:var(--bt)!important;font-weight:600}
+/* palkki (etusivu, palvelusivut): lisäosat kenttärivin alle */
+.pkb .tf>.tf-more,.pkb .tf>.tf-x,.pkb .tf>.tf-lupa,.pkb .tf>.pk-e,.pkb .tf>.tf-ts{grid-column:2 / -1;grid-row:auto}
+.pkb .tf>.tf-more{margin-top:1rem}
+.pkb .tf>.tf-ok{grid-column:2 / -1;grid-row:1 / span 2;align-self:center}
+.pkb .tf.tf-sent{grid-template-columns:minmax(13rem,1.15fr) 3fr}
+@media (max-width:1000px){.pkb .tf>.tf-more,.pkb .tf>.tf-x,.pkb .tf>.tf-lupa,.pkb .tf>.pk-e,.pkb .tf>.tf-ts,.pkb .tf>.tf-ok{grid-column:1 / -1;grid-row:auto}.pkb .tf.tf-sent{grid-template-columns:1fr}}
+@media (max-width:640px){.tf-2{grid-template-columns:1fr}.pkb .tf .pk-r{display:grid;grid-template-columns:1fr;gap:1.3rem;grid-column:1 / -1}}
+/* tarjoussivu */
+.vf-f.tf select{font:600 clamp(1.15rem,2vw,1.4rem) var(--hd);min-height:3.2rem;border-bottom-width:2px}
+@media (min-width:1001px){.vf-f.tf>.tf-sel{grid-column:2;align-self:end}}
+.vf-f.tf .tf-x input{font:600 1.2rem var(--hd);padding:.45rem 0;min-height:0;background:transparent;border:0;border-bottom:2px solid rgba(255,255,255,.4);color:#fff;width:100%;border-radius:0;outline:none}
+.vf-f.tf .pk-f>span:first-child{color:#bdbdbd}
+.pkb .tf-x .pk-f{grid-row:auto;align-self:auto}
+.tf .pk-r input[aria-invalid="true"]{border-bottom-color:#e5484d}
+.pkb .tf-x{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.3rem clamp(1.2rem,2.4vw,2.4rem);margin-top:1.4rem}.pkb .tf-2{display:contents}
+.pkb .tf-x textarea{min-height:3rem}
+@media (max-width:640px){.pkb .tf-x{grid-template-columns:1fr}}
+.tf .tf-lupa input{width:1.15rem;min-height:0;height:1.15rem;padding:0;border:0}
+.vf-f.tf select{color:#fff;background-color:transparent;border:0;border-bottom:2px solid rgba(255,255,255,.4);padding:.35rem 2rem .45rem 0;width:100%}

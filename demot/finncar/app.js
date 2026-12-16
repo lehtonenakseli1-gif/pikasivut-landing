@@ -90,6 +90,73 @@
   document.querySelectorAll('[data-palvelu]').forEach(function (a) {
     a.addEventListener('click', function () { var s = document.getElementById('palvelu'); if (s && a.dataset.palvelu) s.value = a.dataset.palvelu; });
   });
+  // Tarjouslomake (16.12., Kyläsaaren malli): pakollinen vain puhelin. data-endpoint tyhjä = demotila (ei lähetä).
+  // Tuotannossa POST /api/tarjous samassa muodossa kuin Kyläsaarella ({success:true, id}). Nimi "TESTI..." = testi, ei konversiota.
+  function clickId() { try { var q = new URLSearchParams(location.search); return q.get('gclid') || q.get('gbraid') || q.get('wbraid') || ''; } catch (_) { return ''; } }
+  function cookiesOk() { try { return localStorage.getItem('finncar_consent') === 'granted'; } catch (_) { return false; } }
+  function adSource() {
+    var q; try { q = new URLSearchParams(location.search); } catch (_) { return ''; }
+    var parts = [];
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) { if (q.get(k)) parts.push(k.replace('utm_', '') + '=' + q.get(k).slice(0, 80)); });
+    var c = clickId(); if (c) parts.push('klikkitunniste=' + c.slice(0, 120));
+    return parts.join(' | ');
+  }
+  document.querySelectorAll('[data-tf]').forEach(function (f) {
+    var E = f.elements, b = f.querySelector('.pk-b'), bt = b.innerHTML, err = f.querySelector('.pk-e'), ok = f.querySelector('.tf-ok'),
+        more = f.querySelector('.tf-more'), x = f.querySelector('.tf-x'), lupa = f.querySelector('.tf-lupa'), ask = f.querySelector('.tf-ask'),
+        demo = !f.dataset.endpoint, started = false, sending = false;
+    function askConsent() { return !!clickId() && !cookiesOk(); }
+    lupa.hidden = !askConsent();
+    more.addEventListener('click', function () { x.hidden = false; more.hidden = true; more.setAttribute('aria-expanded', 'true'); E.nimi.focus(); });
+    f.addEventListener('focusin', function () {
+      if (f.classList.contains('tf-sent')) return;
+      if (!E.mainoslupa.checked) lupa.hidden = !askConsent();
+      if (!started) { started = true; fcTrack('form_start', { palvelu: E.palvelu.value, transaction_id: 'fs-' + Date.now() }); }
+    });
+    E.rekisteri.addEventListener('input', function () { var p = this.selectionStart, v = this.value.toUpperCase(); if (v !== this.value) { this.value = v; try { this.setSelectionRange(p, p); } catch (_) {} } });
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (sending) return;
+      var puh = E.puhelin.value.replace(/[^\d+]/g, '');
+      E.puhelin.setAttribute('aria-invalid', puh.length >= 7 ? 'false' : 'true');
+      if (puh.length < 7) { err.textContent = 'Kirjoita puhelinnumero, niin soitamme sinulle.'; err.hidden = false; E.puhelin.focus(); return; }
+      err.hidden = true;
+      var nimi = E.nimi.value.trim(), test = /^TESTI/i.test(nimi), cons = cookiesOk() ? 'evästeet' : !clickId() ? '' : E.mainoslupa.checked ? 'lomake' : 'ei';
+      var data = {
+        'Palvelu': E.palvelu.value || 'Ei valittu', 'Rekisteritunnus': E.rekisteri.value.trim(), 'Nimi': nimi, 'Puhelin': E.puhelin.value.trim(),
+        'Sähköposti': E.sahkoposti.value.trim(), 'Toivottu ajankohta': E.ajankohta.value.trim(), 'Lisätietoja': E.lisatiedot.value.trim(),
+        'Lähetetty sivulta': location.pathname, 'Mainoslähde': adSource(),
+        _consent: cons, _subject: 'Uusi tarjouspyyntö' + (E.palvelu.value ? ': ' + E.palvelu.value : ''), _url: location.origin + location.pathname, _honey: E._honey.value
+      };
+      if (data['Sähköposti']) data._replyto = data['Sähköposti'];
+      function done(res) {
+        if (!test) fcTrack('lead_submitted', { palvelu: E.palvelu.value, transaction_id: 'lead-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8), demo: demo });
+        if (demo) { ok.querySelector('.tf-ok-h').textContent = 'Tämä on esikatselu.'; ok.querySelector('.tf-ok-p').textContent = 'Lomake toimii, mutta pyyntöä ei lähetetty. Lähetys kytketään, kun sivut julkaistaan.'; }
+        if (cons === 'ei' && res && res.id) {
+          ask.hidden = false;
+          ask.addEventListener('click', function (ev) {
+            var k = ev.target.closest && ev.target.closest('[data-ask]'); if (!k) return;
+            var yes = k.getAttribute('data-ask') === 'yes';
+            if (yes) { try { fetch('/api/suostumus', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: res.id }), keepalive: true }); } catch (_) {} }
+            ask.innerHTML = '<p class="tf-ad">' + (yes ? 'Kiitos!' : 'Selvä, ei kerrota.') + '</p>';
+          });
+        }
+        f.classList.add('tf-sent');
+        Array.prototype.forEach.call(f.children, function (c) { if (c !== ok && !c.classList.contains('pk-h')) c.hidden = true; });
+        ok.hidden = false; ok.focus({ preventScroll: true }); ok.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+      if (demo) { console.info('Tarjouspyyntö (demo, ei lähetetty):', data); done(null); return; }
+      sending = true; b.disabled = true; b.innerHTML = '<span>Lähetetään…</span>';
+      var ctrl = typeof AbortController === 'function' ? new AbortController() : null, tm = ctrl ? setTimeout(function () { ctrl.abort(); }, 20000) : 0;
+      fetch(f.dataset.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data), signal: ctrl ? ctrl.signal : undefined })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j || j.success !== true) throw new Error('fail'); return j; }); })
+        .then(function (j) { clearTimeout(tm); done(j); }, function () {
+          clearTimeout(tm);
+          err.textContent = 'Lähetys ei onnistunut. Yritä hetken päästä uudelleen tai soita 045 665 9929 (ma–pe 8–17).'; err.hidden = false;
+        })
+        .then(function () { sending = false; b.disabled = false; b.innerHTML = bt; });
+    });
+  });
   // Hinta-arvio → n8n (13.12., laajennettu 13.12. ilta). Tietomuoto: N8N.md.
   // data-endpoint = n8n-webhook; tyhjä = demotila (esimerkkivastaus, ei lähetä mitään).
   // data-varaus = varauksen ja tarjouspyynnön webhook; tyhjä = sama osoite (n8n erottaa vaiheet kentästä "vaihe").
@@ -193,7 +260,7 @@
       mene(kaikki.length ? maanantai(kaikki[0].d) : m0);
     }
     function nayta(j) {
-      arvio = j || {}; f.classList.add('sent'); ok.hidden = false; dn.hidden = true; e2.hidden = true;
+      arvio = j || {}; f.classList.add('tf-sent'); ok.hidden = false; dn.hidden = true; e2.hidden = true;
       var p = valitut();
       q.textContent = (arvio.auto ? arvio.auto + ', ' : rek.value + ', ') + 'noin ' + km.value + ' km, ' + p.join(', ').toLowerCase();
       var rivit = arvio.rivit || [];
