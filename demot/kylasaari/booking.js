@@ -339,7 +339,7 @@
         var quickV = node.getAttribute('data-variant') === 'quick';
         formApi = renderForm(node, { service: service, prefill: node.getAttribute('data-prefill') === 'url', quick: quickV });
         if (quickV) return;
-        var callP = document.createElement('div'); callP.className = 'bk-callrow'; callP.setAttribute('data-call-btn', ''); callP.setAttribute('data-closed-note', 'Puhelin 044 961 0348 palvelee ma–pe 8–17. Ajanvarauksen voit jättää milloin vain.'); callP.setAttribute('data-phone-loc', 'quote_' + (service || 'muu')); node.insertBefore(callP, node.firstChild);
+        var callP = document.createElement('div'); callP.className = 'bk-callrow'; callP.setAttribute('data-call-btn', ''); callP.setAttribute('data-closed-note', 'Puhelin 044 961 0348 palvelee ma–pe 8–17. Tarjouspyynnön voit jättää milloin vain.'); callP.setAttribute('data-phone-loc', 'quote_' + (service || 'muu')); node.insertBefore(callP, node.firstChild);
         // Linkit, jotka valitsevat palvelun valmiiksi (esim. muut-sivun kortit).
         document.querySelectorAll('[data-select-service]').forEach(function (a) {
           a.addEventListener('click', function (e) {

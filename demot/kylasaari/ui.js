@@ -80,7 +80,7 @@
       var loc = el.getAttribute('data-phone-loc') || 'booking';
       el.innerHTML = open
         ? 'Haluatko mieluummin soittaa? <a href="' + TEL + '" data-phone-loc="' + loc + '">' + ICON + ' Soita ' + NUM + '</a>'
-        : 'Puhelin 044 961 0348 palvelee ma–pe 8–17. Ajanvarauksen voit jättää milloin vain.';
+        : 'Puhelin 044 961 0348 palvelee ma–pe 8–17. Tarjouspyynnön voit jättää milloin vain.';
       el.classList.toggle('is-open', open);
     });
     // 2b) Erilliset soittopainikkeet (isot): näkyvät vain kun puhelin on auki
