@@ -1,0 +1,692 @@
+/* Kyläsaaren Autokorjaamo: yhteinen ulkoasu (paletti 5, mustavalkoinen, 22.11.2026).
+   Ladataan jokaisen sivun omien tyylien jälkeen, joten nämä säännöt voittavat ne.
+   Linja: yksi typografinen hierarkia, ohuet viivat, ei kortteja, pillereitä, ikonilaatikoita,
+   varjoja, liukuvärejä eikä koristeanimaatioita. */
+:root{
+  --bg:#FFFFFF; --surface:#F5F5F5; --surface-2:#FFFFFF; --text:#111111; --muted:#3D3D3D;
+  --soft:#6B6B6B; --accent:#111111; --accent-deep:#000000; --line:#E2E2E2; --field:#F5F5F5;
+}
+body{background:var(--bg);color:var(--muted)}
+h1,h2,h3{color:var(--text);letter-spacing:-.02em}
+h1,h2{font-weight:700}
+h3{font-weight:600;letter-spacing:-.01em}
+a{text-underline-offset:3px}
+
+/* Yläotsikot pois; herossa osoite jää tavallisena tekstinä */
+.eyebrow{display:none}
+.hero .eyebrow{display:block;margin-bottom:12px;color:var(--soft);font-size:14px;font-weight:500;letter-spacing:0;text-transform:none;text-shadow:none}
+.hero .eyebrow::before{display:none}
+
+/* Napit */
+.btn{border-radius:4px;font-weight:600}
+.btn-primary{background:var(--text);color:#fff;border-color:var(--text)}
+.btn-primary:hover{background:#333;border-color:#333}
+.btn-outline{background:transparent;border-color:var(--text);color:var(--text)}
+.btn-outline:hover{background:var(--surface);border-color:var(--text)}
+
+/* Navigaatio */
+.nav{background:#fff;border-bottom:1px solid var(--line)}
+.logo{font-weight:700}
+.logo span{color:var(--soft);font-weight:500;letter-spacing:0;text-transform:none;font-size:12px}
+.nav-links a{color:var(--muted)}
+.nav-links a:hover{color:var(--text);text-decoration:underline}
+.nav-call{color:var(--text);font-weight:600}
+.nav-menu{background:#fff}
+.nav-menu a{color:var(--text)}
+
+/* Hero: teksti ensin valkoisella pohjalla, kuva sen alla ilman tummennusta */
+.hero,.phero{display:flex;flex-direction:column;align-items:stretch;min-height:0;overflow:visible;padding:0;background:var(--bg)}
+.hero-scrim,.phero-scrim{display:none}
+.hero-img,.phero-img{position:static;order:2;width:100%;height:clamp(200px,34vw,440px);object-fit:cover;animation:none}
+.hero-content,.phero-content{order:1;padding-top:40px;padding-bottom:36px}
+.hero .lead,.phero .lead{color:var(--muted)}
+.hero h1{max-width:20ch}
+.price-tag,.hero .price-tag,.phero .price-tag{display:block;align-self:flex-start;margin-top:16px;padding:0;background:none;border:0;border-radius:0;color:var(--text);font-weight:600;font-size:15px;line-height:1.5;white-space:normal}
+.hero-actions .btn-call,.phero-actions .btn-call{background:var(--text);border-color:var(--text);color:#fff;border-radius:4px;font-weight:600}
+.hero-actions .btn-call:hover,.phero-actions .btn-call:hover{background:#333;border-color:#333}
+.k-closed .hero-actions .hero-alt,.k-closed .phero-actions .hero-alt{background:var(--text);border-color:var(--text);color:#fff}
+.k-closed .hero-actions .hero-alt:hover,.k-closed .phero-actions .hero-alt:hover{background:#333;border-color:#333}
+.hero-actions .call-note,.phero-actions .call-note{color:var(--muted);text-shadow:none}
+.hero-meta,.trust-row{color:var(--muted)}
+.hero-badge,.open-status{background:none;border:0;border-radius:0;padding:0}
+.hero-badge b,.trust-row b{color:var(--text)}
+.open-status::before{display:none}
+.hero-more{color:var(--text);font-weight:600;text-decoration:underline}
+@media (max-width:699px){
+  .hero-content,.phero-content{padding-top:28px;padding-bottom:28px}
+  .phero{padding-top:0}
+}
+@media (max-height:500px) and (max-width:1000px){
+  .hero-content,.phero-content{padding-top:12px;padding-bottom:12px}
+  .hero-img,.phero-img{height:160px}
+}
+
+/* Leipä */
+.section-head p{color:var(--muted)}
+.crumb a{color:var(--text);text-decoration:underline}
+.pagehead{background:var(--bg)}
+.lead-p{color:var(--text)}
+
+/* Luvut: kolme lukua ohuin viivoin */
+.stats{background:var(--bg);border-color:var(--line)}
+.stat b{font-weight:700}
+@media (min-width:700px){.stats .wrap{grid-template-columns:repeat(3,1fr)}}
+
+/* Palvelut: hinnasto-lista korttien sijaan */
+.services{display:grid;grid-template-columns:minmax(0,1fr);gap:0;border-top:1px solid var(--text)}
+.service{display:block;padding:18px 0 20px;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;transform:none;box-shadow:none}
+.service:hover{border-color:var(--line);transform:none;box-shadow:none}
+a.service:hover h3{text-decoration:underline}
+.service h3{font-size:17px}
+.service p{margin-top:4px;font-size:15px}
+.service .card-price,.service .price{display:block;margin-top:8px;color:var(--text);font-size:15px;font-weight:600}
+.service .more{display:none}
+.service-cta{background:none;border:0;border-bottom:1px solid var(--line)}
+.service-cta:hover{background:none}
+.service-cta h3{color:var(--text)}
+.service-cta .more{display:inline-block;margin-top:8px;color:var(--text);font-weight:600;text-decoration:underline}
+.service .svc-btn{display:inline-flex;margin-top:12px}
+@media (min-width:700px){
+  .services{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:48px;border-top:0}
+  .services>.service:nth-child(-n+2){border-top:1px solid var(--text)}
+  .service-wide{grid-column:auto}
+}
+@media (min-width:960px){.services{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+
+/* Miksi meidät */
+.reasons{display:block;list-style:none;margin:22px 0 0;padding:0;border-top:1px solid var(--line)}
+.reasons li{padding:12px 0;border-bottom:1px solid var(--line);color:var(--text);font-size:15px}
+.split-img{border:0;border-radius:4px}
+
+/* Näin työ etenee */
+.steps{gap:24px}
+.steps li{padding:16px 0 0;background:none;border:0;border-top:1px solid var(--text);border-radius:0}
+.steps li:hover{transform:none;box-shadow:none;border-color:var(--text)}
+.step-n{display:block;width:auto;height:auto;border:0;border-radius:0;color:var(--soft);font-size:14px;font-weight:600}
+.steps h3{margin-top:4px}
+@media (min-width:700px){.steps{column-gap:40px}}
+
+/* Arvostelut */
+#kokemukset,.reviews-sec{background:var(--bg);border-color:var(--line)}
+.reviews{gap:24px}
+.review{padding:16px 0 0;background:none;border:0;border-top:1px solid var(--line);border-radius:0}
+.review:hover{transform:none;box-shadow:none;border-color:var(--line)}
+.review .stars{color:var(--text)}
+.review p{color:var(--text)}
+.review .src{padding:0;background:none;border-radius:0;color:var(--text);font-size:13px;font-weight:600}
+.rating-pills{gap:8px 28px}
+.rating-pill{padding:0;background:none;border:0;border-radius:0;font-weight:500;text-decoration:underline}
+.rating-pill b{color:var(--text)}
+.reviews-more a{color:var(--text);font-weight:600;text-decoration:underline}
+
+/* UKK */
+details{border-color:var(--line)}
+details summary{font-weight:600}
+details summary::after{color:var(--text)}
+details a{color:var(--text)}
+
+/* Palvelusivujen laatikot: viivat korttien sijaan */
+.symptom-box{margin-top:20px;padding:2px 0 2px 16px;background:none;border:0;border-left:2px solid var(--text);border-radius:0}
+.symptom-box h3{color:var(--text)}
+.symptom-box p{color:var(--muted)}
+.price-box{margin-top:24px;padding:16px 0;background:none;border:0;border-top:1px solid var(--text);border-bottom:1px solid var(--line);border-radius:0}
+.price-box .price{color:var(--text);font-weight:700}
+.price-box:hover,.symptom-box:hover{transform:none;box-shadow:none}
+.checklist{gap:0;border-top:1px solid var(--line)}
+.checklist li{padding:10px 0;border-bottom:1px solid var(--line)}
+.checklist .icon{display:none}
+.sub-cta{padding:28px 0 0;background:none;border:0;border-top:1px solid var(--text);border-radius:0;text-align:left}
+
+/* Yhteystiedot */
+.cta{background:var(--surface);border-color:var(--line)}
+.phone-plain{color:var(--text)}
+.map-embed{border-color:var(--line);border-radius:4px}
+.map-placeholder{background:#fff}
+.foot{border-color:var(--line)}
+
+/* Tarjoussivulla puhelinrivi on jo otsikon alla: ei toisteta lomakkeen yläpuolella */
+.pagehead + section .bk-callrow{display:none}
+
+/* ---------- Kortit ja osiorytmi (Akseli 22.11.: "liian valkoinen, tarvitaan kortteja") ----------
+   Kortti = tasainen harmaa tai valkoinen pinta, ohut reuna, pieni pyöristys.
+   Ei ikoneita, varjoja, hehkuja eikä nousuanimaatioita. */
+:root{--card:#F5F5F5;--card-line:#E2E2E2;--r:8px}
+
+/* Hero harmaalla, jotta valkoinen navigaatio ja sisältö erottuvat */
+.hero,.phero,.pagehead{background:var(--card);border-bottom:0}
+
+/* Luvut mustana raitana */
+.stats{background:#111;border:0}
+.stats .stat{border-color:#2A2A2A}
+.stat b{color:#fff}
+.stat span{color:#BDBDBD}
+
+/* Palvelut kortteina: 1 / 2 / 3 saraketta */
+.services{gap:12px;border-top:0}
+.service,.service-cta{display:flex;flex-direction:column;padding:20px;background:var(--card);border:1px solid var(--card-line);border-radius:var(--r)}
+a.service:hover{border-color:#111}
+a.service:hover h3{text-decoration:none}
+.service .card-price,.service .price{margin-top:auto;padding-top:14px}
+.service .more{display:inline-block;margin-top:6px;color:var(--text);font-size:14px;font-weight:600}
+.service-cta{background:#fff;border:1px solid #111}
+.service-cta:hover{background:#fff}
+@media (min-width:700px){
+  .services{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .services>.service:nth-child(-n+2){border-top:1px solid var(--card-line)}
+  .services>.service-cta{border-top-color:#111}
+}
+@media (min-width:960px){.services{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Työvaiheet kortteina */
+.steps{gap:12px}
+.steps li{padding:22px 20px;background:var(--card);border:1px solid var(--card-line);border-radius:var(--r)}
+.steps li:hover{border-color:var(--card-line)}
+.step-n{color:#111;font-size:28px;font-weight:700;line-height:1}
+.steps h3{margin-top:12px}
+
+/* Arvostelut: harmaa osio, valkoiset kortit */
+#kokemukset,.reviews-sec{background:var(--card)}
+.reviews{gap:12px}
+.review{padding:20px;background:#fff;border:1px solid var(--card-line);border-radius:var(--r)}
+.review:hover{border-color:var(--card-line)}
+
+/* Palvelusivujen laatikot kortteina */
+.symptom-box{padding:20px;background:#fff;border:1px solid var(--card-line);border-left:3px solid #111;border-radius:0 var(--r) var(--r) 0}
+.price-box{padding:20px;background:var(--card);border:1px solid var(--card-line);border-radius:var(--r)}
+.sub-cta{padding:28px;background:var(--card);border:1px solid var(--card-line);border-radius:var(--r)}
+
+/* Tarjouslomake valkoisena korttina harmaalla pohjalla */
+#tarjous{background:var(--card);padding-top:56px!important}
+.pagehead + section{background:var(--card)}
+.bk-card{padding:24px 20px;background:#fff;border:1px solid var(--card-line);border-radius:var(--r)}
+@media (min-width:700px){.bk-card{padding:32px}}
+.bk-success{padding:24px;background:#fff;border:1px solid var(--card-line);border-radius:var(--r)}
+
+/* Yhteystiedot ja alatunniste */
+.cta{background:#fff;border-top:1px solid var(--card-line)}
+.map-placeholder{background:var(--card)}
+.foot{background:#111;color:#BDBDBD;border:0}
+.foot strong{color:#fff}
+.foot a{color:#fff}
+
+/* ---------- Fontit ja petroolikorostukset (Akseli 22.11.: "pieniä värejä kaikkialle", fontti 3) ----------
+   Otsikot Barlow Condensed, leipä Barlow (6.12.2026; logo yhä Bitter). Petrooli #0F6E66 vain pieninä yksityiskohtina:
+   viivat, numerot, linkit, kuvakorttien raita. Napit pysyvät mustina. */
+@font-face{font-family:Barlow;font-style:normal;font-weight:400;font-display:swap;src:url(/demot/kylasaari/fonts/barlow-400.woff2) format('woff2')}
+@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url(/demot/kylasaari/fonts/barlow-500.woff2) format('woff2')}
+@font-face{font-family:Barlow;font-style:normal;font-weight:600;font-display:swap;src:url(/demot/kylasaari/fonts/barlow-600.woff2) format('woff2')}
+@font-face{font-family:Barlow;font-style:normal;font-weight:700;font-display:swap;src:url(/demot/kylasaari/fonts/barlow-700.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(/demot/kylasaari/fonts/barlow-condensed-600.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/demot/kylasaari/fonts/barlow-condensed-700.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url(/demot/kylasaari/fonts/barlow-condensed-800.woff2) format('woff2')}
+@font-face{font-family:Bitter;font-style:normal;font-weight:500 800;font-display:swap;src:url(/demot/kylasaari/fonts/bitter-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Bitter;font-style:normal;font-weight:500 800;font-display:swap;src:url(/demot/kylasaari/fonts/bitter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{--accent:#0F6E66;--accent-deep:#0A524C;--accent-soft:#E3F0EE}
+body,button,input,textarea,select{font-family:Barlow,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3,.logo,.stat b,.step-n,.price-box .price,.svc-n{font-family:'Barlow Condensed','Arial Narrow',sans-serif}
+h1,h2{font-weight:700;letter-spacing:-.015em}
+h3{font-weight:700;letter-spacing:-.005em}
+.h1-accent{color:var(--accent)}
+
+/* Otsikon alle lyhyt kaksiosainen viiva */
+.section-head h2::after,.cta h2::after{content:"";display:block;width:56px;height:3px;margin-top:14px;background:var(--accent);box-shadow:68px 0 0 -0px #111;clip-path:inset(0 -24px 0 0)}
+.cta h2::after{margin-left:auto;margin-right:auto}
+.section-head[style*="center"] h2::after{margin-left:auto;margin-right:auto}
+#tarjous .section-head h2::after{display:none}
+
+/* Navigaatio */
+.nav-links a:hover{color:var(--accent);text-decoration:none;box-shadow:inset 0 -2px 0 var(--accent)}
+.logo span{color:var(--accent);font-family:Barlow,sans-serif;font-weight:600}
+
+/* Hero: osoite petroolina, valkoinen pohja, kuva oikealla isolla näytöllä */
+.hero,.phero,.pagehead{background:#fff}
+.hero .eyebrow{display:flex;align-items:center;gap:10px;color:var(--accent);font-weight:600}
+.hero .eyebrow::before{display:block;content:"";width:28px;height:2px;background:var(--accent)}
+.hero-badge b,.trust-row b{color:var(--accent)}
+.hero-img,.phero-img{border-top:4px solid var(--accent)}
+@media (min-width:960px){
+  .hero,.phero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px) minmax(0,560px) minmax(0,1fr);align-items:stretch}
+  .hero-content,.phero-content{grid-column:2;grid-row:1;max-width:none;margin:0;padding-top:64px;padding-bottom:64px;padding-right:48px}
+  .hero-img,.phero-img{grid-column:3/5;grid-row:1;height:100%;min-height:520px;border-top:0;border-left:6px solid var(--accent)}
+  .phero-img{min-height:440px}
+  .hero h1{font-size:50px}
+  .phero h1{max-width:none}
+}
+.phero .crumb a,.crumb a{color:var(--accent)}
+
+/* Luvut: petrooliviiva mustan raidan yläreunassa */
+.stats{border-top:4px solid var(--accent)}
+
+/* Palvelut: harmaa osio, valkoiset kuvakortit, numero ja petrooliraita */
+#palvelut{background:var(--card)}
+.service{padding:0;background:#fff;overflow:hidden}
+.svc-media{position:relative;display:block;aspect-ratio:3/2;overflow:hidden;background:#222;border-bottom:3px solid var(--accent)}
+.svc-media img{width:100%;height:100%;object-fit:cover}
+.svc-n{position:absolute;top:12px;right:12px;padding:3px 8px;background:#111;color:#fff;font-size:13px;font-weight:700;letter-spacing:.04em;border-radius:3px}
+.svc-body{display:flex;flex-direction:column;flex:1;padding:18px 20px 20px}
+.service .more{margin-top:10px;color:var(--accent)}
+a.service:hover{border-color:var(--accent)}
+a.service:hover h3{color:var(--accent)}
+.service-cta{background:var(--accent);border-color:var(--accent)}
+.service-cta:hover{background:var(--accent-deep)}
+.service-cta .svc-body{justify-content:center}
+.service-cta h3,.service-cta p,.service-cta .more{color:#fff}
+.services>.service-cta{border-top-color:var(--accent)}
+.loc-line{color:var(--soft)}
+/* Muut-sivun palvelukortit ilman kuvaa */
+div.service{padding:20px;border-top:3px solid var(--accent)}
+.service .price{color:var(--accent)}
+
+/* Miksi meidät: petroolinen viiva rivien edessä */
+.reasons li{position:relative;padding-left:22px}
+.reasons li::before{content:"";position:absolute;left:0;top:22px;width:12px;height:2px;background:var(--accent)}
+
+/* Työvaiheet: numero petroolina */
+.step-n{color:var(--accent);font-size:32px}
+.steps li{border-top:3px solid var(--accent)}
+
+/* Arvostelut */
+.review .stars{color:var(--accent)}
+.review .src{color:var(--accent)}
+.review{border-top:3px solid var(--accent)}
+.rating-pill b{color:var(--accent)}
+.reviews-more a{color:var(--accent)}
+
+/* UKK */
+details summary::after{color:var(--accent)}
+details a,.lead-p a{color:var(--accent)}
+
+/* Palvelusivut */
+.symptom-box{border-left-color:var(--accent)}
+.price-box{border-top:3px solid var(--accent)}
+.price-box .price{color:#111}
+.checklist li{position:relative;padding-left:22px}
+.checklist li::before{content:"";position:absolute;left:0;top:21px;width:12px;height:2px;background:var(--accent)}
+
+/* Lomake */
+.bk-card{border-top:3px solid var(--accent)}
+.bk-card .input:focus,.bk-card textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.bk-success{border-top:3px solid var(--accent)}
+.bk-success h3{color:var(--accent)}
+
+/* Kohdistus ja alatunniste */
+a:focus-visible,button:focus-visible,summary:focus-visible{outline-color:var(--accent)}
+.foot{border-top:4px solid var(--accent)}
+
+/* Etusivun kuva: mekaanikko ja jarrulevy ovat kuvan oikeassa reunassa, rajataan niiden mukaan */
+.hero-img{object-position:82% 50%}
+@media (min-width:960px){.hero-img{object-position:88% 55%}}
+
+/* ---------- Hero tummana (Akseli 22.11.): isolla näytöllä kuva vasemmalla, tumma tekstipuoli oikealla
+   (peilikuva Suutarilasta). Mobiilissa tumma tekstiosa ensin, kuva alla. ---------- */
+.hero,.phero{background:#111}
+.hero h1,.phero h1{color:#fff}
+.hero .h1-accent{color:#6CC7BB}
+.hero .lead,.phero .lead{color:#CFCFCF}
+.hero .eyebrow{color:#6CC7BB}
+.hero .eyebrow::before{background:#6CC7BB}
+.hero .price-tag,.phero .price-tag{color:#fff}
+.hero-meta,.trust-row{color:#BDBDBD}
+.hero-badge b,.trust-row b{color:#6CC7BB}
+.hero-more{color:#fff}
+.phero .crumb a{color:#6CC7BB}
+.hero-actions .call-note,.phero-actions .call-note{color:#CFCFCF}
+.hero-actions .btn-call,.phero-actions .btn-call,
+.k-closed .hero-actions .hero-alt,.k-closed .phero-actions .hero-alt{background:var(--accent);border-color:var(--accent);color:#fff}
+.hero-actions .btn-call:hover,.phero-actions .btn-call:hover,
+.k-closed .hero-actions .hero-alt:hover,.k-closed .phero-actions .hero-alt:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+.hero-actions .btn-outline,.phero-actions .btn-outline{border-color:#fff;color:#fff}
+.hero-actions .btn-outline:hover,.phero-actions .btn-outline:hover{background:#222}
+.k-closed .hero-actions .hero-alt,.k-closed .phero-actions .hero-alt{border-color:var(--accent)}
+.hero-img,.phero-img{border-top:4px solid var(--accent);border-left:0}
+.hero-img{object-position:100% 50%}
+@media (min-width:960px){
+  .hero,.phero{background:linear-gradient(to right,#fff 50%,#111 50%)}
+  .hero-img,.phero-img{grid-column:1/3;grid-row:1;border-top:0;border-left:0;border-right:6px solid var(--accent)}
+  .hero-content,.phero-content{grid-column:3;grid-row:1;padding-left:56px;padding-right:var(--pad)}
+  .hero-img{object-position:100% 55%}
+}
+
+/* ---------- Yläpalkin puhelinnumero: näkyy aina, Soita-nappi vain aukioloaikana ---------- */
+.nav-phone{display:flex;align-items:center;gap:12px;margin-left:auto;margin-right:16px}
+.nav-num{display:flex;flex-direction:column;line-height:1.2;color:var(--text);font-weight:700;font-size:15px;white-space:nowrap;text-decoration:none}
+.nav-num small{color:var(--soft);font-weight:500;font-size:12px}
+.nav-callbtn{display:none;align-items:center;gap:6px;padding:9px 14px;background:var(--accent);border-radius:4px;color:#fff;font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
+.nav-callbtn:hover{background:var(--accent-deep)}
+.nav-phone.is-open .nav-callbtn{display:inline-flex}
+.nav-call,.nav-call-m{display:none!important}
+@media (max-width:959px){
+  .nav-phone{margin-right:6px;gap:8px}
+  .nav-num small{display:none}
+  .nav-phone.is-open .nav-num{display:none}
+  .nav-callbtn{padding:8px 12px;font-size:14px}
+}
+@media (max-width:359px){.nav-num{font-size:13px}.nav-callbtn{padding:8px 10px;font-size:13px}.logo{font-size:15px}}
+@media (min-width:960px){.nav-links{margin-left:auto}.nav-phone{margin-left:28px}}
+.nav-callbtn .cb-m{display:none}
+@media (max-width:959px){
+  .nav-callbtn .cb-d{display:none}
+  .nav-callbtn .cb-m{display:inline}
+  .logo{font-size:15px;max-width:7.6em;line-height:1.15}
+  .logo span{display:none}
+}
+
+/* ---------- Yhteystiedot-sivu ---------- */
+#tiedot{background:#fff}
+.yt-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+@media (min-width:640px){.yt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1000px){.yt-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.yt-card{display:flex;flex-direction:column;padding:20px;background:var(--card);border:1px solid var(--card-line);border-top:3px solid var(--accent);border-radius:var(--r)}
+.yt-label{color:var(--accent);font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.yt-main{margin-top:8px;color:#111;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:19px;font-weight:700;line-height:1.3}
+.yt-main a,.yt-main .phone-plain{color:#111;text-decoration:none}
+.yt-main a:hover{color:var(--accent);text-decoration:underline}
+.yt-mail{font-size:16px;overflow-wrap:anywhere}
+.yt-sub{margin-top:4px;color:var(--soft);font-size:14px}
+.yt-link{margin-top:auto;padding-top:12px;color:var(--accent);font-weight:600;font-size:14px}
+.yt-status{margin-top:auto;padding-top:12px;font-size:14px;font-weight:600;color:#111}
+.yt-status.is-open{color:var(--accent)}
+.yt-map{max-width:none;margin-top:24px;border:1px solid var(--card-line);border-radius:var(--r);overflow:hidden}
+.yt-map iframe{height:380px}
+.yt-map .map-placeholder{height:300px}
+.yt-form-sec{background:var(--card)}
+.yt-form-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+@media (min-width:960px){.yt-form-wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start}}
+.yt-aside h2::after{content:"";display:block;width:56px;height:3px;margin-top:14px;background:var(--accent)}
+.yt-aside>p{margin-top:12px;color:var(--muted)}
+.yt-aside-h{margin-top:28px;font-size:17px}
+.yt-list{list-style:none;margin:12px 0 0;padding:0}
+.yt-list li{display:flex;flex-direction:column;padding:14px 0 14px 18px;border-bottom:1px solid var(--card-line);border-left:3px solid var(--accent);margin-bottom:8px;background:#fff;padding-left:16px;padding-right:14px;border-radius:0 6px 6px 0}
+.yt-list b{color:#111;font-weight:600}
+.yt-list span{color:var(--muted);font-size:14.5px}
+.yt-form .bk-callrow{display:none}
+.yt-map .map-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;background:var(--card);text-align:center}
+.yt-map .map-placeholder p{margin:0;color:#111;font-weight:600}
+.yt-map .map-note{font-size:13px;color:var(--soft)}
+.yt-map iframe{width:100%;border:0;display:block}
+.map-link{display:inline-block;margin-top:10px;font-size:14px;color:var(--accent);text-decoration:underline}
+.yt-callbtn{margin-top:auto;padding-top:12px}
+.yt-callbtn .btn-call{padding:9px 14px;background:var(--accent);border-color:var(--accent);color:#fff;font-size:14px}
+.yt-callbtn .call-note{display:none}
+.phero-img[src*="korjaamo-halli"]{object-position:50% 60%}
+
+/* ---------- Palvelukortit v2 (Akseli 22.11.): merkki, otsikko isolla, teksti, hinta, kuva kortin sisällä, nappi alareunassa ---------- */
+.service.svc-v2{padding:24px 22px 22px;background:#fff;border:1px solid var(--card-line);border-radius:4px}
+.svc-mark{display:block;margin-bottom:14px;fill:var(--accent)}
+.service-cta .svc-mark{fill:#fff}
+.svc-v2 h3{font-size:19px;text-transform:uppercase;letter-spacing:.01em;line-height:1.2}
+.svc-v2 p{margin-top:8px;font-size:15px;color:var(--muted)}
+.svc-v2 .card-price{margin-top:10px;padding-top:0;color:#111}
+.svc-v2 .svc-media{margin-top:16px;aspect-ratio:16/9;border-radius:3px;border-bottom:0}
+.svc-go{display:block;margin-top:14px;padding:12px 16px;background:#111;border-radius:3px;color:#fff;font-size:15px;font-weight:600;text-align:center;transition:background-color .15s ease}
+a.svc-v2:hover{border-color:var(--accent)}
+a.svc-v2:hover h3{color:#111}
+a.svc-v2:hover .svc-go{background:var(--accent)}
+.svc-v2 .svc-media{flex:none}
+.svc-v2 .card-price{flex:1}
+
+/* Heron korkeuden määrää tekstipuoli: kuva täyttää vain tilan eikä venytä riviä (pystykuva teki yhteystietosivusta liian korkean) */
+@media (min-width:960px){
+  .hero-img,.phero-img{height:0;min-height:100%}
+  .phero-content{padding-top:56px;padding-bottom:56px}
+}
+
+/* Terävät kulmat kaikkialla (Akseli 22.11.: "neliöt on parempia kuin kulmista pyöristetyt").
+   !important, koska ui.js, booking.js ja seuranta.js lisäävät omia tyylejään myöhemmin. */
+*,*::before,*::after{border-radius:0!important}
+
+/* ---------- Varaa aika -sivu (/tarjous): lomake vasemmalla, teksti oikealla ---------- */
+.va-sec{background:var(--card);padding:40px 0 64px}
+.va-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;grid-template-areas:"head" "form" "side"}
+.va-head{grid-area:head}.va-form{grid-area:form}.va-side{grid-area:side}
+.va-head h1{font-size:34px;line-height:1.1}
+.va-head h1::after{content:"";display:block;width:56px;height:3px;margin-top:16px;background:var(--accent)}
+.va-head p{margin-top:14px;color:var(--muted);max-width:46ch}
+.va-side-h{font-size:18px}
+.va-info{margin-top:20px;padding:20px;background:#fff;border:1px solid var(--card-line);border-top:3px solid var(--accent)}
+.va-info p{display:flex;flex-direction:column;gap:2px;margin:0 0 16px}
+.va-info p:last-child{margin-bottom:0}
+.va-info b{color:#111;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:17px}
+.va-info a{margin-top:4px;color:var(--accent);font-weight:600;font-size:14px}
+.va-info .open-status{font-size:14px;color:var(--soft)}
+.va-info .open-status.is-open{color:var(--accent);font-weight:600}
+.va-call{margin:-6px 0 16px}
+.va-call .btn-call{padding:9px 14px;background:var(--accent);border-color:var(--accent);color:#fff;font-size:14px}
+.va-call .call-note{display:none}
+.va-form .bk-callrow{display:none}
+@media (min-width:960px){
+  .va-sec{padding:56px 0 80px}
+  .va-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:48px;row-gap:0;grid-template-areas:"form head" "form side";align-items:start}
+  .va-head h1{font-size:40px}
+  .va-side{margin-top:28px;position:sticky;top:calc(var(--nav-h) + 24px)}
+}
+.bk-card .row2{align-items:end}
+
+/* ---------- Logo 1: K-merkki + sanamerkki ---------- */
+.logo{display:flex;flex-direction:row;align-items:center;gap:10px;max-width:none;text-decoration:none}
+.logo-mark{display:block;flex:none;width:38px;height:38px}
+.logo .logo-txt{display:flex;flex-direction:column;line-height:1.05;color:#111;font-family:Bitter,Georgia,serif;font-weight:800;font-size:18px;letter-spacing:-.01em}
+.logo .logo-txt small{margin-top:3px;color:var(--accent);font-family:Barlow,sans-serif;font-weight:600;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase}
+.logo span.logo-txt{display:flex}
+@media (max-width:959px){.logo{font-size:inherit;max-width:none}.logo-mark{width:34px;height:34px}.logo .logo-txt{font-size:16px}.logo .logo-txt small{font-size:9.5px;letter-spacing:.12em}}
+@media (max-width:359px){.logo .logo-txt small{display:none}.logo-mark{width:30px;height:30px}}
+
+/* ---------- 30.11.2026: etusivun pikalomake + Varaa aika -sivun lomake heti näkyviin mobiilissa ---------- */
+.hero-form{margin-top:20px;max-width:520px;color:var(--text)}
+.hero-content .hero-actions [data-call-btn]{margin-top:14px}
+.hero-content .lead{margin-top:20px}
+@media (max-width:699px){
+  .hero-content{padding-top:20px}
+  .hero .eyebrow{margin-bottom:8px}
+  .hero h1{font-size:30px}
+  .va-sec{padding:16px 0 40px}
+  .va-grid{gap:14px}
+  .va-head .crumb,.va-head p{display:none}
+  .va-head h1{font-size:26px}
+  .va-head h1::after{display:none}
+  .va-form .bk-note{display:none}
+}
+
+/* ---------- 6.12.2026: hero-kuva korjaamo-sisa (keskitetty rajaus), pikalomake pois ---------- */
+.hero-img{object-position:50% 50%}
+@media (min-width:960px){.hero-img{object-position:58% 50%}}
+.hero-actions .hero-alts{grid-template-columns:1fr}
+
+/* ---------- 6.12.2026: Barlow-otsikot + tummat osiot (arvostelut, tarjouskaista, palvelusivujen laatikot) ---------- */
+h1,h2{text-transform:uppercase;letter-spacing:.005em;line-height:1.04}
+h3{letter-spacing:.005em}
+.reviews-sec,#tarjous{--text:#FFFFFF;--muted:#CFCFCF;--soft:#A3A3A3;--line:#2E2E2E;--card-line:#2A2A2A;background:#111!important;color:#CFCFCF}
+#tarjous{border-top:1px solid #2A2A2A;padding-bottom:64px}
+.reviews-sec .section-head h2::after,#tarjous .section-head h2::after{box-shadow:68px 0 0 0 #fff}
+.reviews-sec .review{background:#1A1A1A;border-color:#2A2A2A;border-top-color:#6CC7BB}
+.reviews-sec .review .stars,.reviews-sec .review .src,.reviews-sec .rating-pill b,.reviews-sec .reviews-more a,#tarjous a:not(.btn){color:#6CC7BB}
+.reviews-sec .rating-pill{color:#fff}
+#tarjous .bk-card{--text:#111111;--muted:#3D3D3D;--soft:#6B6B6B;--line:#E2E2E2;--card-line:#E2E2E2;color:#3D3D3D}
+#tarjous .bk-card a:not(.btn){color:var(--accent)}
+.phero ~ section .symptom-box,.phero ~ section .price-box{--text:#FFFFFF;--muted:#CFCFCF;background:#111;border:0;border-radius:0;padding:22px 24px}
+.phero ~ section .symptom-box{border-left:4px solid #6CC7BB}
+.phero ~ section .price-box{border-top:4px solid #6CC7BB}
+.phero ~ section .price-box .price{color:#fff}
+.phero ~ section .price-box p,.phero ~ section .symptom-box p{color:#CFCFCF}
+.reviews-sec + .wrap{display:flow-root;background:#111;box-shadow:0 0 0 100vmax #111;clip-path:inset(0 -100vmax)}
+.reviews-sec + .wrap .btn-call,.phero ~ section .price-box .btn-call{background:var(--accent);border-color:var(--accent);color:#fff}
+.reviews-sec + .wrap .btn-call:hover,.phero ~ section .price-box .btn-call:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+.reviews-sec + .wrap .call-note,.phero ~ section .price-box .call-note,#tarjous .bk-callrow .call-note{color:#A3A3A3}
+#tarjous .bk-callrow .btn-call{background:var(--accent);border-color:var(--accent);color:#fff}
+#tarjous .bk-callrow .btn-call:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+/* 6.12.2026 ilta: pienet otsikot leveällä Barlowilla (kapea + isot kirjaimet liian ahdas korteissa, Akseli) */
+h3,.symptom-box h3,.va-info b,.yt-main{font-family:Barlow,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-weight:700;letter-spacing:0}
+.svc-v2 h3{font-size:20px;text-transform:none;letter-spacing:0;line-height:1.25}
+.price-box .price{font-family:Barlow,sans-serif;font-weight:700;letter-spacing:0}
+
+/* 6.12.2026 ilta: etusivun palvelut koko ruudun levyisinä (Suutarilan tyyli): kuva ylhäällä reunasta reunaan, 4 saraketta, teksti alla */
+#palvelut > .wrap{max-width:1720px}
+@media (min-width:1200px){
+  #palvelut .services{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+  #palvelut .services>.service-cta{grid-column:1/-1;flex-direction:row;align-items:center;padding:28px 32px}
+  #palvelut .service-cta .svc-body{display:flex;flex-direction:row;align-items:center;gap:24px;width:100%}
+  #palvelut .service-cta .svc-body p{margin:0}
+  #palvelut .service-cta .more{margin:0 0 0 auto;white-space:nowrap;font-size:17px}
+}
+#palvelut .service.svc-v2{padding:0 0 22px;overflow:hidden;border-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+#palvelut .svc-v2 .svc-media{order:-1;margin:0 0 20px;aspect-ratio:3/2;border-radius:0;border-bottom:4px solid var(--accent)}
+#palvelut .svc-v2 .svc-mark{display:none}
+#palvelut .svc-v2 h3,#palvelut .svc-v2 p,#palvelut .svc-v2 .card-price,#palvelut .svc-v2 .svc-go{margin-left:24px;margin-right:24px}
+#palvelut .svc-v2 .card-price{margin-top:12px}
+#palvelut .svc-v2 .svc-go{margin-top:auto;padding:16px 0 0;background:none;color:var(--accent);text-align:left;font-size:16px;font-weight:700}
+#palvelut .svc-v2 .svc-go::after{content:" →"}
+#palvelut a.svc-v2:hover .svc-go{background:none;color:var(--accent-deep);text-decoration:underline}
+#palvelut a.svc-v2:hover{border-color:var(--accent);box-shadow:0 10px 28px rgba(0,0,0,.10)}
+#palvelut a.svc-v2:hover .svc-media img{transform:scale(1.03)}
+#palvelut .svc-v2 .svc-media img{transition:transform .3s ease}
+/* 6.12.2026 lomakkeen pyöreät kulmat poistettu 9.12. (Akseli: suorakulmat kaikkialla) */
+/* 6.12.2026 ilta: yläpalkki samaan leveyteen kuin etusivun palvelut (Akseli) */
+.nav .nav-inner{max-width:1720px}
+/* 9.12.2026: suorakulmat kaikkialla, myös lomakkeessa, napeissa ja evästepalkissa (Akseli). Kumoaa 6.12. pyöreät kulmat. */
+*,*::before,*::after{border-radius:0!important}
+.open-status::before{border-radius:50%!important}
+
+/* ---------- 10.12.2026: etusivun hero koko näytön taustakuvana (Akseli, malli FinnCar).
+   Iso otsikko vasemmalla alhaalla, Varaa aika -nuoli + puhelin samalla rivillä, AutoJerry-arvio oikealla.
+   Koskee vain .hero (etusivu), palvelusivujen .phero ennallaan. ---------- */
+.hero{position:relative;display:flex!important;flex-direction:column;justify-content:flex-end;min-height:calc(100svh / var(--z,1) - var(--nav-h,64px));overflow:hidden;background:#0d0d0d!important}
+/* --z = koko sivun zoom isoilla näytöillä (index.html), joten vh/vw jaetaan sillä */
+.hero .hero-img{position:absolute;inset:0;width:100%;height:100%;min-height:0;object-fit:cover;object-position:58% 50%;border:0!important;grid-column:auto;grid-row:auto;filter:blur(2.5px) saturate(.75);transform:scale(1.04)}
+.hero .hero-scrim{display:block;position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,10,10,.95) 0%,rgba(10,10,10,.72) 45%,rgba(10,10,10,.5) 100%)}
+.hero .hero-content{order:1;position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;width:100%;max-width:1720px;margin:0 auto;padding:48px var(--pad) 32px;grid-column:auto;grid-row:auto}
+.hero .hero-content>*{order:0}
+.hero h1{max-width:none;font-family:Barlow,sans-serif;font-weight:700;text-transform:none;font-size:clamp(38px,13.5vw,52px);line-height:.98;letter-spacing:-.025em;color:#fff}
+.hero h1::after{display:none}
+.hero h1 .h1-accent{display:block;color:#6CC7BB;font-weight:500}
+.hero .lead{margin-top:22px;max-width:46ch;font-size:17px;line-height:1.55;color:#E2E2E2}
+.hero-prices{margin-top:10px;font-size:14.5px;font-weight:600;color:#fff;opacity:.85}
+.hero-row{display:flex;flex-direction:column;gap:28px;width:100%;margin-top:32px}
+.hero .hero-actions{display:flex;flex-direction:column;align-items:flex-start;gap:18px;margin:0;width:auto}
+.hero-cta{display:inline-flex;align-items:center;gap:18px;color:#fff;font-size:19px;font-weight:600;text-decoration:none}
+.hero-cta-circle{display:inline-flex;align-items:center;justify-content:center;width:60px;height:60px;border-radius:50%!important;background:#6CC7BB;color:#0d0d0d;transition:transform .2s ease,background-color .2s ease}
+.hero-cta:hover .hero-cta-circle{transform:translateX(4px);background:#8fd8ce}
+.hero .hero-actions [data-call-btn]{margin:0!important;min-height:0;width:auto}
+.hero .hero-actions .call-note{display:none}
+.hero .hero-actions .btn-call{display:inline-flex;align-items:center;gap:16px;width:auto;min-height:0;padding:0;border:0;background:none!important;color:#fff;font-size:19px;font-weight:600}
+.hero .hero-actions .btn-call svg{box-sizing:content-box;width:20px;height:20px;padding:19px;border:1.5px solid #6CC7BB;border-radius:50%!important;color:#6CC7BB}
+.hero .hero-actions .btn-call:hover{color:#6CC7BB}
+.hero-rating{display:inline-flex;align-items:center;gap:12px;color:#fff;text-decoration:none}
+.hero-rating b{font-size:40px;font-weight:700;letter-spacing:-.02em;line-height:1}
+.hero-rating span{display:flex;flex-direction:column;font-size:14.5px;color:#E2E2E2}
+.hero-rating i{font-style:normal;color:#6CC7BB;letter-spacing:2px;font-size:15px}
+.hero-rating:hover span{color:#fff;text-decoration:underline}
+.hero .hero-content>.open-status{margin-top:14px;font-size:14px;color:#BDBDBD}
+.hero .hero-content>.open-status.is-open{display:none}
+@media (min-width:700px){
+  .hero h1{font-size:84px}
+  .hero .hero-actions{flex-direction:row;align-items:center;gap:56px}
+}
+@media (min-width:960px){
+  .hero .hero-scrim{background:linear-gradient(90deg,rgba(10,10,10,.85) 0%,rgba(10,10,10,.55) 45%,rgba(10,10,10,.25) 100%),linear-gradient(0deg,rgba(10,10,10,.85) 0%,rgba(10,10,10,0) 45%)}
+  .hero .hero-content{padding-top:clamp(40px,calc(9vh / var(--z,1)),96px);padding-bottom:clamp(32px,calc(6vh / var(--z,1)),56px);padding-left:max(var(--pad),48px);padding-right:max(var(--pad),48px)}
+  .hero h1{font-size:clamp(64px,calc(min(8.6vw,15vh) / var(--z,1)),148px);line-height:.94}
+  .hero .lead{margin-top:28px;font-size:20px}
+  .hero-prices{font-size:15.5px}
+  .hero-row{flex-direction:row;align-items:flex-end;justify-content:space-between;margin-top:clamp(24px,calc(4.5vh / var(--z,1)),44px)}
+  .hero .lead{margin-top:clamp(16px,calc(3vh / var(--z,1)),28px)}
+  .hero-rating{flex-direction:row}
+  .hero-rating b{font-size:48px}
+}
+
+/* 10.12.2026: yläpalkin Varaa aika ilman mustaa laatikkoa, tekstilinkkinä kuten muut valikon linkit (Akseli). Kaikilla sivuilla. */
+.nav .nav-quote{min-height:0;padding:6px 0;background:none!important;border:0!important;box-shadow:none;color:var(--text);font-size:14.5px;font-weight:600}
+.nav .nav-quote:hover{background:none!important;color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}
+
+/* =====================================================================
+   10.12.2026: TUMMA TEEMA koko sivustolle (Akseli: "valkoiset osat tummempaan").
+   Kumoaa ylempien sääntöjen valkoiset taustat ja mustat tekstit. Varmuuskopio vaaleasta:
+   ~/Claude/_varmuuskopiot/kylasaari-site-20261210-pre-dark
+   ===================================================================== */
+:root{
+  --bg:#121315; --surface:#1A1C1F; --surface-2:#1E2024; --card:#1A1C1F;
+  --text:#F2F2F2; --muted:#C6C6C6; --soft:#9A9DA2;
+  --line:#2B2E33; --card-line:#2B2E33; --field:#1E2024;
+  --accent:#1A8A7E; --accent-deep:#146F65; --accent-soft:rgba(108,199,187,.14); --accent-text:#6CC7BB;
+}
+html,body{background:var(--bg);color:var(--muted)}
+/* Pinnat */
+.nav,.nav-menu{background:#0D0E10!important;border-bottom-color:#24272B}
+.hero,.phero,.pagehead,.cta,#tiedot{background:var(--bg)}
+.map-placeholder,.service-cta,.service-cta:hover,.review,.symptom-box,.bk-card,.bk-success,.service,.service.svc-v2,.yt-list li,.va-info,.va-sec{background:var(--surface)}
+.stats,.foot,.reviews-sec,#tarjous{background:#0B0C0D!important}
+.reviews-sec + .wrap{background:#0B0C0D;box-shadow:0 0 0 100vmax #0B0C0D}
+@media (min-width:960px){.hero,.phero{background:var(--bg)}}
+/* Tekstit, jotka oli kovakoodattu mustiksi */
+.logo .logo-txt,.step-n,.price-box .price,.yt-main,.yt-main a,.yt-main .phone-plain,.yt-status,.yt-list b,.yt-map .map-placeholder p,
+.svc-v2 .card-price,a.svc-v2:hover h3,.va-info b,#palvelut .svc-v2 .card-price{color:var(--text)}
+.logo .logo-txt small{color:var(--accent-text)}
+.logo-mark{outline:1px solid rgba(255,255,255,.22);outline-offset:0}
+/* Reunat ja korostukset */
+a.service:hover,a.svc-v2:hover,#palvelut a.svc-v2:hover{border-color:var(--accent-text)}
+.service-cta{border-color:var(--line)}
+.symptom-box{border-left-color:var(--accent-text)}
+.section-head h2::after,.cta h2::after{box-shadow:68px 0 0 0 #fff}
+#palvelut .service.svc-v2{box-shadow:none}
+#palvelut a.svc-v2:hover{box-shadow:0 10px 28px rgba(0,0,0,.45)}
+/* Linkit ja korostusteksti vaalealla turkoosilla (tumma petrooli ei erotu mustalta) */
+main a:not(.btn):not(.service):not(.hero-cta):not(.hero-rating):not(.hf),.eyebrow,.crumb a,.more,#palvelut .svc-v2 .svc-go,.card-price{color:var(--accent-text)}
+#palvelut a.svc-v2:hover .svc-go{color:#8fd8ce}
+.nav-links a{color:#C6C6C6}
+.nav-links a:hover,.nav .nav-quote:hover{color:var(--accent-text);box-shadow:inset 0 -2px 0 var(--accent-text)}
+.nav .nav-quote{color:var(--text)}
+.nav-num,.nav-phone{color:var(--text)}
+.nav-toggle{color:var(--text)}
+/* Napit */
+.btn-primary,.hero-actions .btn-call,.phero-actions .btn-call,.k-closed .hero-actions .hero-alt,.k-closed .phero-actions .hero-alt{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+.btn-outline{border-color:rgba(255,255,255,.7);color:#fff}
+.btn-outline:hover{background:rgba(255,255,255,.08)}
+.svc-n,.svc-go{background:#2B2E33}
+/* Lomakkeet */
+#tarjous .bk-card{--text:#F2F2F2;--muted:#C6C6C6;--soft:#9A9DA2;--line:#2B2E33;--card-line:#2B2E33;color:#C6C6C6}
+input,textarea,select,.input{background-color:var(--field)!important;color:var(--text)!important;border-color:#3A3D42!important}
+input::placeholder,textarea::placeholder{color:#7D8086}
+/* UKK */
+details{border-color:var(--line)}
+summary{color:var(--text)}
+.bk-card,#tarjous .bk-card,.bk-success,.va-form .bk-card{background:var(--surface)!important;border-color:var(--line)!important}
+/* Ajanvarauslomake (booking.js lisää omat vaaleat tyylinsä, siksi !important) */
+.bk-card,.bk-success{--text:#F2F2F2;--muted:#C6C6C6;--soft:#9A9DA2;--line:#2B2E33;--card-line:#2B2E33;color:#C6C6C6!important}
+.bk-card label,.bk-svc legend,.bk-qhead,.bk-chip span,.bk-error,.bk-error a,.bk-privacy a,.bk-consent a,.bk-ask a,.bk-success h3{color:var(--text)!important}
+.bk-success p,.bk-consent{color:#C6C6C6!important}
+.bk-chip span{background:var(--field)!important;border-color:#3A3D42!important}
+
+.bk-error{background:#2A1715!important}
+.bk-card label small,.bk-card .opt{color:var(--soft)!important}
+/* 10.12.2026: /tarjous-sivun taustalle sumea korjaamokuva (Akseli) */
+.va-sec{position:relative;isolation:isolate;overflow:hidden;background:#0d0e10!important}
+.va-sec::before{content:"";position:absolute;inset:-30px;z-index:-2;background:url(/demot/kylasaari/kuvat/korjaamo-halli.webp) center 55%/cover no-repeat;filter:blur(10px) saturate(.7) brightness(.75)}
+.va-sec::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(13,14,16,.72) 0%,rgba(13,14,16,.55) 55%,rgba(13,14,16,.78) 100%)}
+.va-sec .bk-card,.va-sec .va-info{background:rgba(26,28,31,.9)!important;backdrop-filter:blur(6px)}
+/* 10.12.2026: yhteystietosivun yläosa: kuva sumeana taustana, ei erillistä kuvaa sivussa (Akseli) */
+.phero.phero-bg{position:relative;display:flex!important;flex-direction:column;justify-content:center;min-height:0;overflow:hidden;background:#0d0e10!important}
+.phero-bg .phero-img{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);min-height:0;object-fit:cover;object-position:50% 55%;border:0!important;grid-column:auto;grid-row:auto;filter:blur(10px) saturate(.7) brightness(.75)}
+.phero-bg .phero-scrim{display:block;position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,14,16,.8) 0%,rgba(13,14,16,.6) 55%,rgba(13,14,16,.45) 100%)}
+.phero-bg .phero-content{position:relative;z-index:1;width:100%;max-width:1720px;margin:0 auto;padding:56px var(--pad) 56px;grid-column:auto;grid-row:auto}
+@media (min-width:960px){.phero-bg .phero-content{padding:96px max(var(--pad),48px)}}
+/* 10.12.2026: lomakkeen kentät ilman laatikkoa, pelkkä viiva jolle kirjoitetaan (Akseli) */
+.bk-card .input,.bk-card input:not([type=checkbox]):not([type=radio]):not([type=hidden]),.bk-card textarea,.bk-card select{background-color:transparent!important;border:0!important;border-bottom:1.5px solid #4A4E55!important;border-radius:0!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important;min-height:0}
+.bk-card select.bk-select{padding-right:28px!important;background-position:right 2px center!important}
+.bk-card textarea{resize:vertical;min-height:64px}
+.bk-card .input:focus,.bk-card input:focus,.bk-card textarea:focus,.bk-card select:focus{outline:none!important;border-bottom-color:var(--accent-text)!important;background-color:transparent!important;box-shadow:0 1.5px 0 0 var(--accent-text)!important}
+.bk-card select option{background:#1A1C1F;color:#F2F2F2}
+.bk-card select.bk-select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23C6C6C6' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-size:14px!important}
+/* 10.12.2026: lomakkeen laatikolle pyöreät kulmat (Akseli; poikkeus 9.12. suorakulmasääntöön) */
+.bk-card,.bk-success{border-radius:14px!important;overflow:hidden}
+/* Mobiilin alapalkki tummaksi (ui.js lisää vaalean tyylin) */
+.m-bar{background:#0D0E10!important;border-top:1px solid #2B2E33!important}
+.m-bar .m-st{color:#9A9DA2!important}
+.m-bar .m-st b{color:#F2F2F2!important}
+.m-bar .m-book{background:var(--accent)!important;color:#fff!important}
+.m-bar .m-call{border-color:#6CC7BB!important;color:#F2F2F2!important}
+
+/* 14.12.2026: etusivun hero, kulmikas Pyydä tarjous -nappi (korvaa Varaa aika + pyöreä nuoli) */
+.hero-cta.hero-cta-box{gap:12px;padding:18px 28px;background:#6CC7BB;color:#0d0d0d;font-size:19px;font-weight:700;border-radius:0!important;transition:background-color .2s ease}
+.hero-cta.hero-cta-box:hover{background:#8fd8ce;color:#0d0d0d}
+.hero-cta.hero-cta-box svg{transition:transform .2s ease}.hero-cta.hero-cta-box:hover svg{transform:translateX(4px)}
+.hero-cta.hero-cta-box:focus-visible{outline:2px solid #fff;outline-offset:3px}
