@@ -4,7 +4,7 @@
 
   // Toimipiste kulkee sivulta toiselle osoitteessa (?toimipiste=salo), mitään ei tallenneta laitteelle
   var KOTI = '/demot/autofix-team/';
-  var KANTAVAT = ['', 'auton-pinnoitus/', 'kiillotus-ja-vahaus/', 'sisapuhdistus/', 'tarjous/'];
+  var KANTAVAT = ['', 'auton-pinnoitus/', 'kiillotus-ja-vahaus/', 'sisapuhdistus/', 'tarjous/', 'yhteystiedot/'];
   function linkit(paikka) {
     document.querySelectorAll('a[href^="' + KOTI + '"]').forEach(function (a) {
       var u = new URL(a.getAttribute('href'), location.href);
@@ -32,11 +32,6 @@
       soita.setAttribute('href', 'tel:' + radio.dataset.tel);
       soita.textContent = 'Soita ' + radio.dataset.mihin;
       soita.setAttribute('aria-label', 'Soita ' + radio.dataset.mihin + ' ' + radio.dataset.nro.replace(/ /g, '\u00a0'));
-    }
-    var yla = document.querySelector('[data-ylanro]');
-    if (yla) {
-      yla.setAttribute('href', 'tel:' + radio.dataset.tel);
-      yla.textContent = radio.dataset.nimi + '\u00a0' + radio.dataset.nro.replace(/ /g, '\u00a0');
     }
     linkit(radio.value);
   }
@@ -88,7 +83,19 @@
         if (o.value && o.value === toive) palvelu.value = toive;
       });
     };
+    // Taustakartta ja yhteystiedot vaihtuvat valitun toimipisteen mukaan
+    var naytaKartta = function () {
+      var paikka = lomake.querySelector('input[name="toimipiste"]:checked').value;
+      document.querySelectorAll('[data-kartta]').forEach(function (el) {
+        var on = el.getAttribute('data-kartta') === paikka;
+        if (on && el.dataset.src) { el.src = el.dataset.src; el.removeAttribute('data-src'); }
+        el.classList.toggle('valittu', on);
+      });
+    };
+    lomake.addEventListener('change', function (e) { if (e.target.name === 'toimipiste') naytaKartta(); });
+    window.addEventListener('pageshow', naytaKartta);
     esivalitse();
+    naytaKartta();
 
     var poistaVirhe = function () {
       virhe.hidden = true;
@@ -125,6 +132,7 @@
       kiitos.hidden = true;
       osa.hidden = false;
       esivalitse();
+      naytaKartta();
       var valittu = lomake.querySelector('input[name="toimipiste"]:checked');
       valittu.focus();
     });
